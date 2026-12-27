@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { PushInAnimation } from '../components/PushInAnimation'
-import { Icon, TopBar } from '../components/ui'
+import { LessonCard } from '../components/LessonCard'
+import { TopBar } from '../components/ui'
 import { lessonById } from '../content/lessons'
 import { allChapters, chapterById } from '../content/sections'
+import { listBadges } from '../lib/db'
+import { useStored } from '../lib/hooks'
 
 const shots = allChapters.filter((c) => c.shot).map((c) => ({ ...c, lesson: lessonById(c.id) }))
 const levels = ['Beginner', 'Intermediate', 'Advanced']
@@ -11,21 +14,22 @@ const modes = [...new Set(ready.map((l) => l.mode.name))]
 const uses = [...new Set(ready.flatMap((l) => l.uses))]
 
 export function Shots() {
+  const { data: badges = [] } = useStored(listBadges)
+  const done = new Set(badges.map((b) => b.lessonId))
   const [q, setQ] = useState('')
   const [level, setLevel] = useState('')
   const [mode, setMode] = useState('')
   const [use, setUse] = useState('')
   const hits = shots.filter((s) =>
-    s.title.toLowerCase().includes(q.trim().toLowerCase()) && (!level || s.section.difficulty === level) &&
+    `${s.title} ${s.short ?? ''}`.toLowerCase().includes(q.trim().toLowerCase()) && (!level || s.section.difficulty === level) &&
     (!mode || s.lesson?.mode.name === mode) && (!use || s.lesson?.uses.includes(use)))
-    .sort((a, b) => Number(!!b.lesson) - Number(!!a.lesson))
   const pick = (label: string, value: string, set: (v: string) => void, all: string, options: string[]) => (
     <select aria-label={label} value={value} onChange={(e) => set(e.target.value)}>
       <option value="">{all}</option>{options.map((o) => <option key={o}>{o}</option>)}
     </select>
   )
   return (
-    <>
+    <div className="home">
       <TopBar title="Shots" />
       <input className="search" type="search" placeholder="Find a shot" aria-label="Find a shot" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="filters">
@@ -33,17 +37,19 @@ export function Shots() {
         {pick('Mode', mode, setMode, 'Any mode', modes)}
         {pick('Use', use, setUse, 'Any use', uses)}
       </div>
-      <ul className="list">
-        {hits.map((s) => (
-          <li key={s.id}>
-            {s.lesson
-              ? <a href={`#/shots/${s.id}`}><b className="modechip">{s.lesson.mode.short}</b><span className="grow"><strong>{s.title}</strong><small>{s.section.difficulty}</small></span><Icon name="next" /></a>
-              : <div className="soon"><span className="grow">{s.title}<small>{s.section.difficulty}</small></span><small>Not ready</small></div>}
-          </li>
-        ))}
-      </ul>
+      {levels.map((l) => {
+        const group = hits.filter((s) => s.section.difficulty === l)
+        return group.length > 0 && (
+          <section key={l} className="lsection">
+            <header><h2 className="grow">{l}</h2></header>
+            <ul className="cards">
+              {group.map((s) => <LessonCard key={s.id} chapter={s} section={s.section.id} to="shots" earned={done.has(s.id) && !!s.lesson} mode={s.lesson?.mode.short} />)}
+            </ul>
+          </section>
+        )
+      })}
       {!hits.length && <p>No shots match. Clear a filter to see more.</p>}
-    </>
+    </div>
   )
 }
 

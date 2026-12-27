@@ -4,7 +4,7 @@ import type { Status } from '../content/types'
 const PATHS = {
   learn: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',
   shots: 'M3 6h13v12H3zM16 10l5-3v10l-5-3',
-  balance: 'M12 21v-5M12 16h6V6H6v6M9 9h6v5H9z',
+  balance: 'M12 22v-5M12 17l-2-2M10 15c5 0 9-1 9-5M5 4h11v7H5zM21 8h-4',
   me: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',
   back: 'M15 5l-7 7 7 7',
   check: 'M5 12l5 5 9-10',

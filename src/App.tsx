@@ -42,7 +42,7 @@ export function App() {
       </main>
       <nav className="tabs" aria-label="Main">
         {TABS.map((t) => (
-          <a key={t.id} href={`#/${t.id}`} aria-current={page === t.id ? 'page' : undefined}>
+          <a key={t.id} href={`#/${t.id}`} onClick={() => { if (page === t.id && !id) scrollTo({ top: 0, behavior: 'smooth' }) }} aria-current={page === t.id ? 'page' : undefined}>
             <Icon name={t.icon} /><span>{t.label}</span>
           </a>
         ))}

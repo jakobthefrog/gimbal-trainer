@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { hasArt } from '../components/Art'
 import { lessons } from './lessons'
 import { allChapters, chapterById } from './sections'
 
@@ -15,4 +16,11 @@ test.each(lessons)('lesson $id follows the chapter rules', (l) => {
   expect(l.practice.pass.length).toBeGreaterThan(0)
   // A claim about the gimbal counts as confirmed only with a source.
   for (const f of [l.mode.why, ...l.setup]) if (f.status === 'confirmed') expect(f.source, f.text).toBeTruthy()
+})
+
+test('every chapter has a picture and a title that fits its card', () => {
+  for (const c of allChapters) {
+    expect(hasArt(c.id), c.id).toBe(true)
+    expect((c.short ?? c.title).length, c.id).toBeLessThanOrEqual(20)
+  }
 })

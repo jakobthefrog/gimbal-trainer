@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Art } from '../components/Art'
 import { PushInAnimation } from '../components/PushInAnimation'
 import { SettingsCard } from '../components/SettingsCard'
 import { ShotMedia } from '../components/ShotMedia'
@@ -13,7 +14,8 @@ export function LessonScreen({ id }: { id: string }) {
   const chapter = chapterById(id)
   const { data: badges = [], reload } = useStored(listBadges)
   const [passed, setPassed] = useState<number[]>([])
-  if (!lesson || !chapter) return <><TopBar title="Not ready yet" back="#/learn" /><p>This lesson has not been written yet.</p></>
+  if (!chapter) return <TopBar title="Lesson not found" back="#/learn" />
+  if (!lesson) return <><TopBar title={chapter.title} back="#/learn" /><div className="artframe"><Art id={id} section={chapter.section.id} /></div><p className="lead">This lesson is not written yet.</p></>
   const badge = badges.find((b) => b.lessonId === id)
   const left = lesson.practice.pass.length - passed.length
 

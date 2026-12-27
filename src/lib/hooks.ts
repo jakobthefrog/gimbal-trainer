@@ -1,14 +1,26 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 
+const TABS_WITH_MEMORY = ['learn', 'shots']
+const scrolls = new Map<string, number>()
+
+/** The current page. Going back to Learn or Shots returns to where you were in the list. */
 export function useRoute(): string[] {
-  const read = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
-  const [route, setRoute] = useState(read)
+  const read = () => location.hash.replace(/^#\/?/, '')
+  const [path, setPath] = useState(read)
   useEffect(() => {
-    const on = () => { setRoute(read()); scrollTo(0, 0) }
+    history.scrollRestoration = 'manual'
+    const on = () => setPath(read())
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
   }, [])
-  return route.length ? route : ['learn']
+  const key = path || 'learn'
+  useLayoutEffect(() => {
+    scrollTo(0, TABS_WITH_MEMORY.includes(key) ? scrolls.get(key) ?? 0 : 0)
+    const save = () => { if ((read() || 'learn') === key) scrolls.set(key, scrollY) }
+    addEventListener('scroll', save, { passive: true })
+    return () => removeEventListener('scroll', save)
+  }, [key])
+  return key.split('/').filter(Boolean).map(decodeURIComponent)
 }
 
 /** Loads from storage, with a reload function to call after a change. */

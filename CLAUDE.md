@@ -19,6 +19,8 @@ Read `docs/gimbal-trainer-brief.md` for the full brief and `docs/mt3-pro-facts.m
 
 ## Code
 - `src/content/`: all lesson text. A new lesson is a file in `lessons/` plus one line in `lessons/index.ts`.
+- `src/components/Art.tsx`: one drawn picture per chapter, showing its effect. Yellow always means movement. A new chapter needs one.
+- Home and Shots are titled sections of picture cards, three per row on the phone. Jakob likes card layouts.
 - `src/screens/`: the four tabs. `src/lib/db.ts`: on-device storage (IndexedDB). Bump the version to change stores.
 - Axis readings are stored as text, because units are not confirmed.
 - `npm run dev`, `npm test`, `npm run build`. Pushing to `main` tests and publishes the app.

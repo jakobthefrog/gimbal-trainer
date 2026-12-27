@@ -28,6 +28,7 @@ export type Lesson = {
   badge: string
 }
 
-export type Chapter = { id: string; title: string; shot?: boolean }
+/** `short` is the card title, when the full title is too long for a third of the screen. */
+export type Chapter = { id: string; title: string; short?: string; shot?: boolean }
 
-export type Section = { id: string; title: string; summary: string; difficulty?: Difficulty; chapters: Chapter[] }
+export type Section = { id: string; nav: string; title: string; summary: string; difficulty?: Difficulty; chapters: Chapter[] }
