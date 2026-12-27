@@ -1,0 +1,33 @@
+/** How sure we are about a piece of content. Never show 'unverified' as plain fact. */
+export type Status = 'confirmed' | 'starting' | 'unverified'
+
+export type Fact = { text: string; status: Status; source?: string }
+
+export type Setting = { label: string; value: string; note?: string; status: Status }
+
+export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
+
+export type Lesson = {
+  id: string
+  /** One sentence: what the viewer sees when it works. */
+  endResult: string
+  when: string[]
+  uses: string[]
+  mode: { name: string; short: string; why: Fact }
+  setup: Fact[]
+  settings: Setting[]
+  /** 3 to 5 steps. */
+  steps: { title: string; text: string }[]
+  /** Exactly three, short enough for the one-screen shot card. */
+  keySteps: [string, string, string]
+  mistakes: { sign: string; fix: string }[]
+  practice: { task: string; pass: string[] }
+  animation: 'push-in'
+  /** Bundled stock clip in /public/media. Leave out until its licence is in media/CREDITS.md. */
+  clip?: string
+  badge: string
+}
+
+export type Chapter = { id: string; title: string; shot?: boolean }
+
+export type Section = { id: string; title: string; summary: string; difficulty?: Difficulty; chapters: Chapter[] }

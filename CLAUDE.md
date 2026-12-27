@@ -1,0 +1,28 @@
+# Gimbal Trainer
+
+Offline web app (PWA) that teaches Jakob the Hohem iSteady MT3 Pro with a Canon R5 and 24-105mm f/4.
+Runs on a Google Pixel 9a. Live at https://jakobthefrog.github.io/gimbal-trainer/
+
+Read `docs/gimbal-trainer-brief.md` for the full brief and `docs/mt3-pro-facts.md` for checked gimbal facts.
+
+## Rules
+- Never invent balance numbers, scale markings or gimbal functions. Every claim has a `status`:
+  `confirmed` (with a source), `starting` (a starting point to test) or `unverified`.
+- Lessons are short, teach one thing, have one end result, and say when to use it.
+- Items marked Required in the brief stay unless Jakob agrees to a change.
+- Build in the order of section 12 of the brief. After the "Push in" lesson, get Jakob's approval of the format
+  before writing more lessons.
+- Jakob shoots 25 fps, has the standard MT3 Pro (not the Kit), and works under both 50 Hz and 60 Hz lights.
+- Never put Jakob's location, travel plans or other personal details in this repository.
+- Bundle no YouTube videos. Every clip needs a redistributable licence and a line in `media/CREDITS.md`.
+- This repository is public. `reference/` (Jakob's photos, the manual) is ignored by git and exists only on the Mac.
+
+## Code
+- `src/content/`: all lesson text. A new lesson is a file in `lessons/` plus one line in `lessons/index.ts`.
+- `src/screens/`: the four tabs. `src/lib/db.ts`: on-device storage (IndexedDB). Bump the version to change stores.
+- Axis readings are stored as text, because units are not confirmed.
+- `npm run dev`, `npm test`, `npm run build`. Pushing to `main` tests and publishes the app.
+
+## Working from phone and Mac
+GitHub holds the shared copy. Run `git pull` before starting on the Mac. Phone sessions work on a branch: merging it
+into `main` publishes the change, and the app then offers the update.

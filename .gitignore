@@ -1,0 +1,8 @@
+node_modules
+dist
+dev-dist
+.DS_Store
+*.local
+.env*
+# Personal photos and the copyrighted manual stay on the Mac
+reference/
