@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { Art } from '../components/Art'
+import { Art, isDetail } from '../components/Art'
 import { AxisDemo, BalanceDemo } from '../components/GimbalDemo'
 import { JumpBar } from '../components/JumpBar'
 import { PushInAnimation } from '../components/PushInAnimation'
@@ -24,7 +24,7 @@ function LessonDemo({ demo }: { demo: Demo }) {
     case 'locks': return <AxisDemo withLock />
     case 'balance-tilt': return <BalanceDemo views={['lensup', 'side']} />
     case 'balance-roll': return <BalanceDemo views={['back']} />
-    case 'balance-pan': return <BalanceDemo views={['top']} />
+    case 'balance-pan': return <BalanceDemo views={['topAcross']} />
   }
 }
 
@@ -74,7 +74,7 @@ export function LessonScreen({ id }: { id: string }) {
         {lesson.demo && <LessonDemo demo={lesson.demo} />}
         <ol className="stepcards">
           {lesson.steps.map((s, i) => (
-            <li key={s.title}><div className={`pic art-${section}`}><Art id={s.pic} section={section} stand /></div><div><strong><b>{i + 1}</b>{s.title}</strong><p>{s.text}</p>{s.source && <small>{s.source}</small>}</div></li>
+            <li key={s.title} className={isDetail(s.pic) ? 'big' : undefined}><div className={`pic art-${section}`}><Art id={s.pic} section={section} stand /></div><div><strong><b>{i + 1}</b>{s.title}</strong><p>{s.text}</p>{s.source && <small>{s.source}</small>}</div></li>
           ))}
         </ol>
         {lesson.photoNeeded && <Notice title="Photo needed">{lesson.photoNeeded}</Notice>}

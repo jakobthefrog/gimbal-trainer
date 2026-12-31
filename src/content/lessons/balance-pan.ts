@@ -4,6 +4,7 @@ import { powerOff, readyToShoot } from './shared'
 export const balancePan: Lesson = {
   id: 'balance-pan',
   endResult: 'Lean the handle forward, and the camera keeps pointing the same way.',
+  resultPic: 'd/pan-result',
   when: [{ title: 'Last, after roll', pic: 'b/order' }, { title: 'New lens or filter', pic: 'b/lens-change' }, { title: 'The shot drifts', pic: 'b/drift' }],
   uses: [],
   mode: powerOff('Motors stay off. Tilt and roll are balanced and locked.', 'Manual p. 23-24, 26'),
@@ -13,15 +14,15 @@ export const balancePan: Lesson = {
   ],
   settings: readyToShoot,
   steps: [
-    { title: 'Unlock pan', text: 'Hold the handle firmly and open the pan lock.', pic: 'b/pan-unlock', source: 'Manual p. 25' },
-    { title: 'Lean the handle forward', text: 'Turn the pan arm until it runs parallel to your body.', pic: 'b/pan-lean', source: 'Manual p. 25' },
-    { title: 'Watch the lens', text: 'It swings toward one side if the weight is off.', pic: 'b/pan-swing', source: 'Manual p. 25' },
-    { title: 'Slide the other way', text: 'Open the pan lever. Lens goes left: arm to the right. Lens goes right: arm to the left.', pic: 'b/pan-lever', source: 'Manual p. 25' },
-    { title: 'Turn and check', text: 'Lean the handle and turn the camera. If it stays wherever you stop, lock the pan lever.', pic: 'b/pan-done', source: 'Manual p. 25' },
+    { title: 'Unlock pan', text: 'Hold the handle firmly and open the pan lock.', pic: 'd/pan-unlock', source: 'Manual p. 25' },
+    { title: 'Lean the handle forward', text: 'Turn the pan arm until it runs parallel to your body. The camera then points across you, not away from you.', pic: 'd/pan-lean', source: 'Manual p. 25' },
+    { title: 'Watch the lens', text: 'If the weight is off, the heavy side swings away from you, down the slope.', pic: 'd/pan-swing', source: 'Manual p. 25, reworded' },
+    { title: 'Slide the other way', text: 'Open the pan lever and slide the arm away from the heavy side. Small moves.', pic: 'd/pan-slide', source: 'Manual p. 25, reworded' },
+    { title: 'Turn and check', text: 'Lean the handle and turn the camera. If it stays wherever you stop, lock the pan lever.', pic: 'd/pan-done', source: 'Manual p. 25' },
   ],
   mistakes: [
-    { sign: 'It never moves, so it must be balanced', fix: 'An upright handle hides a bad pan balance. Lean it forward.', pic: 'b/upright', source: 'Manual p. 25' },
-    { sign: 'Your arm gets tired', fix: 'Rest, then go on. The R5 on a leaning handle is heavy, and a shaky hand gives a false reading.', pic: 'b/tired' },
+    { sign: 'It never moves, so it must be balanced', fix: 'An upright handle hides a bad pan balance. Lean it forward.', pic: 'd/pan-upright', source: 'Manual p. 25' },
+    { sign: 'Your arm gets tired', fix: 'Rest, then go on. The R5 on a leaning handle is heavy, and a shaky hand gives a false reading.', pic: 'd/pan-tired' },
   ],
   practice: {
     task: 'Balance pan, slide the arm out of place, then balance it again. Do it three times.',

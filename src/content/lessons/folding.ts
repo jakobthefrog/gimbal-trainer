@@ -4,6 +4,7 @@ import { powerOff } from './shared'
 export const folding: Lesson = {
   id: 'folding',
   endResult: 'The gimbal goes from bag to standing ready, and back again, without forcing anything.',
+  resultPic: 'd/fold-result',
   when: [{ title: 'Arriving', pic: 'b/tripod' }, { title: 'Moving on', pic: 'b/bag' }, { title: 'Storing it', pic: 'b/shelf' }],
   uses: [],
   mode: powerOff('Unfold, mount and balance first. Power comes last.', 'Manual p. 26'),
@@ -15,15 +16,15 @@ export const folding: Lesson = {
   ],
   settings: [{ label: 'Camera', value: 'Off the gimbal', note: 'Take it off before you fold, put it on after you unfold', status: 'starting' }],
   steps: [
-    { title: 'Stand it up', text: 'Screw the tripod into the handle, open the legs and set it down.', pic: 'b/tripod', source: 'Manual p. 8' },
-    { title: 'Open two locks', text: 'It comes packed with the locks closed. Open tilt and roll.', pic: 'b/two-open', source: 'Manual p. 8' },
-    { title: 'Swing the arms up', text: 'Turn both until the tilt arm stands upright beside where the camera goes.', pic: 'b/unfold', source: 'Manual p. 8' },
-    { title: 'Close the locks', text: 'Lock tilt and roll so nothing moves while you mount the camera.', pic: 'b/two-closed', source: 'Manual p. 8' },
-    { title: 'Fit the mounting base', text: 'Loosen its knob, press the safety lock, slide it into the gimbal and tighten the knob.', pic: 'b/base-in', source: 'Manual p. 9' },
+    { title: 'Stand it up', text: 'Screw the tripod into the handle, open the legs and set it down.', pic: 'd/tripod', source: 'Manual p. 8' },
+    { title: 'Open two locks', text: 'It comes packed with the locks closed. Slide tilt and roll down to open.', pic: 'd/two-open', source: 'Manual p. 8' },
+    { title: 'Swing the arms up', text: 'Turn both until the tilt arm stands upright beside where the camera goes.', pic: 'd/unfold', source: 'Manual p. 8' },
+    { title: 'Close the locks', text: 'Lock tilt and roll so nothing moves while you mount the camera.', pic: 'd/two-closed', source: 'Manual p. 8' },
+    { title: 'Fit the mounting base', text: 'Loosen its knob, press the safety lock, slide it into the gimbal and tighten the knob.', pic: 'd/base-in', source: 'Manual p. 9' },
   ],
   mistakes: [
-    { sign: 'An arm will not turn', fix: 'Its lock is still closed. Open it, never force it.', pic: 'b/stuck' },
-    { sign: 'The base wobbles', fix: 'Slide it fully in, then tighten the knob.', pic: 'b/base-loose', source: 'Manual p. 9' },
+    { sign: 'An arm will not turn', fix: 'Its lock is still closed. Open it, never force it.', pic: 'd/fold-stuck' },
+    { sign: 'The base wobbles', fix: 'Slide it fully in, then tighten the knob.', pic: 'd/base-loose', source: 'Manual p. 9' },
   ],
   practice: {
     task: 'Unfold it from the bag and fold it back, three times. Go slowly. Smooth matters more than fast.',

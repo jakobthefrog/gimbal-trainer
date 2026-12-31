@@ -4,6 +4,7 @@ import { readyToShoot } from './shared'
 export const finalCheck: Lesson = {
   id: 'final-check',
   endResult: 'The gimbal starts quietly, holds the camera level and shows three green bars.',
+  resultPic: 'd/check-result',
   when: [{ title: 'Before every shoot', pic: 'final-check' }, { title: 'After a change', pic: 'b/lens-change' }, { title: 'When it shakes', pic: 'b/shake' }],
   uses: [],
   mode: {
@@ -16,16 +17,16 @@ export const finalCheck: Lesson = {
   ],
   settings: readyToShoot,
   steps: [
-    { title: 'Open all three locks', text: 'Say it out loud: tilt, roll, pan, open.', pic: 'b/three-open', source: 'Manual p. 26' },
-    { title: 'Hold power', text: 'Press and hold the power button for 3 seconds.', pic: 'b/hold3', source: 'Manual p. 26' },
-    { title: 'Read M. Balance', text: 'Green is balanced. Yellow is slightly off. Red means balance that axis again.', pic: 'b/bars', source: 'Manual p. 44' },
-    { title: 'Listen and feel', text: 'Shaking or motor noise? Stand it on a hard, flat surface. Open M. Strength and tap Auto Calibration.', pic: 'b/auto', source: 'Manual p. 26-27' },
-    { title: 'Check the horizon', text: 'Still tilted? With the gimbal standing level, press M five times for level calibration. One beep means done.', pic: 'b/horizon', source: 'Manual p. 27-28' },
+    { title: 'Open all three locks', text: 'Say it out loud: tilt, roll, pan, open.', pic: 'd/three-open', source: 'Manual p. 26' },
+    { title: 'Hold power', text: 'Press and hold the power button for 3 seconds.', pic: 'd/hold-power', source: 'Manual p. 26' },
+    { title: 'Read M. Balance', text: 'Green is balanced. Yellow is slightly off. Red means balance that axis again.', pic: 'd/bars', source: 'Manual p. 44' },
+    { title: 'Listen and feel', text: 'Shaking or motor noise? Stand it on a hard, flat surface. Open M. Strength and tap Auto Calibration.', pic: 'd/auto', source: 'Manual p. 26-27' },
+    { title: 'Check the horizon', text: 'Still tilted? With the gimbal standing level, press M five times for level calibration. One beep means done.', pic: 'd/horizon', source: 'Manual p. 27-28' },
   ],
   mistakes: [
-    { sign: 'It shakes when it starts', fix: 'Check the balance first, then run Auto Calibration. It cannot repair a bad balance.', pic: 'b/shake', source: 'Manual p. 26' },
+    { sign: 'It shakes when it starts', fix: 'Check the balance first, then run Auto Calibration. It cannot repair a bad balance.', pic: 'd/shake', source: 'Manual p. 26' },
     { sign: 'You hear two beeps', fix: 'Calibration failed and it went to standby. Press power twice, then repeat on a steadier surface.', pic: 'b/beeps', source: 'Manual p. 28' },
-    { sign: 'One bar is red', fix: 'Power off. Balance that axis again.', pic: 'b/red-bar', source: 'Manual p. 44' },
+    { sign: 'One bar is red', fix: 'Power off. Balance that axis again.', pic: 'd/red-bar', source: 'Manual p. 44' },
     { sign: 'You touched it during calibration', fix: 'Hands off until it beeps, or start again.', pic: 'b/hands-off', source: 'Manual p. 26' },
   ],
   practice: {

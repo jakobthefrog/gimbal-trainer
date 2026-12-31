@@ -1,59 +1,24 @@
 import { useState } from 'react'
+import { Above, Behind, EDGE, Holder, M2, Mt3 } from './art/mt3'
 
-/** lensup: lens to the sky. side: lens to the right. back: standing behind it. top: from above, lens away from you. */
-type View = 'lensup' | 'side' | 'back' | 'top'
+/** lensup: lens to the sky. side: lens to the right. back: standing behind it. top: from above, lens away from you. topAcross: from above, lens to your left, handle leaning away. */
+type View = 'lensup' | 'side' | 'back' | 'top' | 'topAcross'
 
-const AXIS = { lensup: 'tilt', side: 'tilt', back: 'roll', top: 'pan' } as const
+const AXIS = { lensup: 'tilt', side: 'tilt', back: 'roll', top: 'pan', topAcross: 'pan' } as const
 
-/**
- * A simplified gimbal turning on one axis. `angle` is clockwise, `shift` moves the camera along its arm.
- * The arm layout follows the drawings in the manual (p. 3, 22-25).
- */
+const label = { lensup: 'Seen from the side, lens up', side: 'Seen from the side', back: 'Seen from behind', top: 'Seen from above', topAcross: 'Seen from above, handle leaning away' }
+
+/** The gimbal turning on one axis. `angle` is clockwise, `shift` moves the camera along its arm. */
 function Swing({ view, angle, shift = 0 }: { view: View; angle: number; shift?: number }) {
-  const turn = (x: number, y: number) => ({ className: 'swing', style: { transform: `rotate(${angle}deg)`, transformOrigin: `${x}px ${y}px` } })
-  const color = `var(--${AXIS[view]})`
-  const label = { lensup: 'Seen from the side, lens up', side: 'Seen from the side', back: 'Seen from behind', top: 'Seen from above' }[view]
   return (
-    <svg viewBox="0 0 320 190" role="img" aria-label={`${label}. The camera turns on the ${AXIS[view]} axis.`}>
-      <text x="16" y="24" fontSize="13" fontWeight="700" fill="var(--muted)">{label}</text>
-      {view !== 'top' && <rect x="150" y="146" width="20" height="60" rx="6" fill="var(--ink)" />}
-
-      {(view === 'side' || view === 'lensup') && <>
-        <path d="M160 146V136H196Q206 136 206 124L160 88" fill="none" stroke="var(--muted)" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
-        <g {...turn(160, 86)}>
-          <g transform={`translate(${shift} 0)`}>
-            <g transform={view === 'lensup' ? 'rotate(-90 160 86)' : undefined}>
-              <rect x="122" y="60" width="52" height="46" rx="7" fill="var(--ink)" /><rect x="134" y="51" width="22" height="12" rx="4" fill="var(--ink)" />
-              <rect x="174" y="66" width="44" height="34" rx="4" fill="var(--ink)" /><rect x="210" y="66" width="8" height="34" fill={color} />
-              <rect x="118" y="108" width="76" height="6" rx="2" fill="var(--muted)" />
-            </g>
-          </g>
-        </g>
-        <circle cx="160" cy="86" r="13" fill={color} />
-      </>}
-
-      {view === 'back' && <>
-        <path d="M160 146L142 126" stroke="var(--muted)" strokeWidth="9" strokeLinecap="round" />
-        <g {...turn(142, 122)}>
-          <g transform={`translate(${shift} 0)`}>
-            <path d="M142 122Q206 130 222 98V78" fill="none" stroke="var(--muted)" strokeWidth="9" strokeLinecap="round" />
-            <rect x="108" y="48" width="94" height="58" rx="8" fill="var(--ink)" /><rect x="132" y="38" width="32" height="14" rx="4" fill="var(--ink)" />
-            <rect x="117" y="58" width="54" height="38" rx="3" fill="var(--line)" /><path d="M117 80L134 68L148 78L158 72L171 80V96H117z" fill="var(--muted)" />
-            <circle cx="222" cy="74" r="13" fill="var(--muted)" />
-          </g>
-        </g>
-        <circle cx="142" cy="122" r="13" fill={color} />
-      </>}
-
-      {view === 'top' && <>
-        <g {...turn(160, 110)}>
-          <g transform={`translate(${shift} 0)`}>
-            <path d="M160 110V134H216V92" fill="none" stroke="var(--muted)" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
-            <rect x="122" y="84" width="80" height="34" rx="7" fill="var(--ink)" /><rect x="142" y="40" width="40" height="46" rx="4" fill="var(--ink)" /><rect x="142" y="40" width="40" height="8" fill={color} />
-          </g>
-        </g>
-        <circle cx="160" cy="134" r="13" fill={color} />
-      </>}
+    <svg className="art-A detail" viewBox="0 0 320 220" role="img" aria-label={`${label[view]}. The camera turns on the ${AXIS[view]} axis.`}>
+      <rect width="320" height="220" fill="var(--art-a)" />
+      {view === 'lensup' && <Mt3 x={150} y={98} rot={angle - 90} slide={shift * 0.6} open={['tilt']} on={['tilt-motor']} />}
+      {view === 'side' && <Mt3 x={150} y={98} rot={angle} plate={shift} open={['tilt']} on={['tilt-motor']} />}
+      {view === 'back' && <Behind x={146} y={140} rot={angle * 0.8} slide={shift} open={['roll']} on={['roll-motor']} />}
+      {view === 'top' && <Above x={154} y={146} rot={angle} on={['pan-motor']} />}
+      {view === 'topAcross' && <><Holder x={170} y={208} hand={[174, 168]} /><path d="M170 112L172 172" stroke={EDGE} strokeWidth="19" strokeLinecap="round" /><path d="M170 112L172 172" stroke={M2} strokeWidth="16" strokeLinecap="round" /><Above x={170} y={112} k={0.86} turn={-90} rot={-angle} slide={-shift} on={['pan-motor']} /></>}
+      <text x="14" y={view === 'topAcross' ? 22 : 206} fontSize="13" fontWeight="700" fill="#fff">{view === 'topAcross' ? label[view] : label[view].replace('Seen from', 'From').replace(', lens up', '')}</text>
     </svg>
   )
 }
@@ -92,11 +57,11 @@ export function AxisDemo({ withLock = false }: { withLock?: boolean }) {
 }
 
 /** What to say on each side, from the manual p. 22-25. "right" means the camera sits too far right, so it falls right. */
-const HINTS: Record<View, { name: string; left: [string, string]; right: [string, string] }> = {
+const HINTS: Partial<Record<View, { name: string; left: [string, string]; right: [string, string] }>> = {
   lensup: { name: 'Lens up', left: ['Falls to the left', 'Move the camera right.'], right: ['Falls to the right', 'Move the camera left.'] },
   side: { name: 'Lens forward', left: ['Back-heavy: the lens rises', 'Turn the fine-tuning knob counterclockwise to move the camera forward.'], right: ['Front-heavy: the lens drops', 'Turn the fine-tuning knob clockwise to move the camera back.'] },
   back: { name: 'Roll', left: ['Rolls to the left', 'Slide the roll arm to move the camera right.'], right: ['Rolls to the right', 'Slide the roll arm to move the camera left.'] },
-  top: { name: 'Pan', left: ['The lens swings left', 'Slide the pan arm to the right.'], right: ['The lens swings right', 'Slide the pan arm to the left.'] },
+  topAcross: { name: 'Pan', left: ['The lens side swings away', 'Too much weight on the left. Slide the pan arm to the right.'], right: ['The back swings away', 'Too much weight on the right. Slide the pan arm to the left.'] },
 }
 
 /** Drag until the camera stops falling. Teaches the direction to correct, not a number. */
@@ -104,7 +69,7 @@ export function BalanceDemo({ views }: { views: View[] }) {
   const [i, setI] = useState(0)
   const [pos, setPos] = useState(22)
   const view = views[i]
-  const h = HINTS[view]
+  const h = HINTS[view]!
   const ok = Math.abs(pos) <= 2
   const [title, fix] = ok ? ['Balanced: it holds still', 'Now tighten it.'] : pos < 0 ? h.left : h.right
   return (
@@ -113,7 +78,7 @@ export function BalanceDemo({ views }: { views: View[] }) {
       <div className="controls">
         {views.length > 1 && (
           <div className="seg" role="group" aria-label="Part">
-            {views.map((v, n) => <button key={v} aria-pressed={n === i} onClick={() => { setI(n); setPos(n % 2 ? -20 : 22) }}>{HINTS[v].name}</button>)}
+            {views.map((v, n) => <button key={v} aria-pressed={n === i} onClick={() => { setI(n); setPos(n % 2 ? -20 : 22) }}>{HINTS[v]!.name}</button>)}
           </div>
         )}
         <input type="range" min="-30" max="30" value={pos} aria-label="Slide the camera" onChange={(e) => setPos(Number(e.target.value))} />

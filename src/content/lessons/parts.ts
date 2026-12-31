@@ -4,6 +4,7 @@ import { powerOff } from './shared'
 export const parts: Lesson = {
   id: 'parts',
   endResult: 'You can touch each part you use during setup and say its name.',
+  resultPic: 'd/parts-result',
   when: [{ title: 'Follow a lesson', pic: 'b/phone-lesson' }, { title: 'Read the manual', pic: 'b/manual' }, { title: 'Find a problem', pic: 'b/search' }],
   uses: [],
   mode: powerOff('Leave it off while you explore. Running it without a camera can make the motors shake or damage it.', 'Manual p. 70'),
@@ -13,15 +14,15 @@ export const parts: Lesson = {
   ],
   settings: [{ label: 'Camera', value: 'Not needed', note: 'Leave the R5 in its bag for this one', status: 'starting' }],
   steps: [
-    { title: 'The handle', text: 'Find the power button, the trigger, the side roller and the remote.', pic: 'b/handle', source: 'Manual p. 2-3' },
-    { title: 'The pan parts', text: 'On top of the handle: pan motor and pan lock. Then the pan arm with its lever.', pic: 'b/pan', source: 'Manual p. 3' },
-    { title: 'The roll parts', text: 'Low behind the camera: roll motor and roll lock. Then the roll arm with its lever.', pic: 'b/roll', source: 'Manual p. 2-3' },
-    { title: 'The tilt parts', text: 'Beside the camera: tilt motor, tilt lock and tilt arm.', pic: 'b/tilt', source: 'Manual p. 3' },
-    { title: 'The mounting base', text: 'It holds the camera. Find its knob, its upper and lower levers, and the fine-tuning knob.', pic: 'b/base', source: 'Manual p. 2, 9, 12' },
+    { title: 'The handle', text: 'Find the power button, the trigger, the side roller and the remote.', pic: 'd/handle', source: 'Manual p. 2-3' },
+    { title: 'The pan parts', text: 'On top of the handle: pan motor and pan lock. Then the pan arm with its lever.', pic: 'd/pan-parts', source: 'Manual p. 3' },
+    { title: 'The roll parts', text: 'Low behind the camera: roll motor and roll lock. Then the roll arm with its lever.', pic: 'd/roll-parts', source: 'Manual p. 2-3' },
+    { title: 'The tilt parts', text: 'Beside the camera: tilt motor, tilt lock and tilt arm.', pic: 'd/tilt-parts', source: 'Manual p. 3' },
+    { title: 'The mounting base', text: 'It holds the camera. Find its knob, its upper and lower levers, and the fine-tuning knob.', pic: 'd/base-parts', source: 'Manual p. 2, 9, 12' },
   ],
   mistakes: [
-    { sign: 'Mixing up locks and levers', fix: 'A lock stops a motor turning. A lever lets an arm slide.', pic: 'b/lock-lever' },
-    { sign: 'Turning the wrong knob', fix: 'The base knob holds the base. The fine-tuning knob moves the camera.', pic: 'b/two-knobs', source: 'Manual p. 22-23' },
+    { sign: 'Mixing up locks and levers', fix: 'A lock stops a motor turning. A lever lets an arm slide.', pic: 'd/lock-lever' },
+    { sign: 'Turning the wrong knob', fix: 'The base knob holds the base. The fine-tuning knob moves the camera.', pic: 'd/two-knobs', source: 'Manual p. 22-23' },
   ],
   practice: {
     task: 'Close the app and stand behind the gimbal. Touch each part and say its name out loud.',

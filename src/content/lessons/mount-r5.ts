@@ -4,6 +4,7 @@ import { powerOff } from './shared'
 export const mountR5: Lesson = {
   id: 'mount-r5',
   endResult: 'The R5 sits firmly on the gimbal, with nothing that can twist, slip or catch.',
+  resultPic: 'd/mount-result',
   when: [{ title: 'Every setup', pic: 'mount-r5' }, { title: 'After a lens change', pic: 'b/lens-change' }, { title: 'After a battery swap', pic: 'b/battery' }],
   uses: [],
   mode: powerOff('Mount the camera with the gimbal off. Standby also works if you only take the camera off for a moment.', 'Manual p. 15'),
@@ -19,15 +20,15 @@ export const mountR5: Lesson = {
     { label: 'Power', value: 'Off', note: 'Until it sits on the gimbal', status: 'starting' },
   ],
   steps: [
-    { title: 'Split the plates', text: 'Loosen the knob on the lower plate and take the upper plate off. Fold out its small stop.', pic: 'b/plates', source: 'Manual p. 10' },
-    { title: 'Plate on the camera', text: 'Press the camera flat against the stop, then tighten the screw firmly.', pic: 'b/plate-on', source: 'Manual p. 11' },
-    { title: 'Join the plates', text: 'Slide the upper plate into the lower one until it clicks. Tighten the knob.', pic: 'b/join', source: 'Manual p. 11' },
-    { title: 'Set the width', text: 'Open the lower lever on the base, slide it out to fit the camera and lock it.', pic: 'b/width', source: 'Manual p. 12' },
-    { title: 'Onto the gimbal', text: 'Open the upper lever, press the safety lock, slide the camera in and lock the lever. Tug gently to check.', pic: 'b/onto', source: 'Manual p. 12' },
+    { title: 'Split the plates', text: 'Loosen the knob on the lower plate and take the upper plate off. Fold out its small stop.', pic: 'd/plates', source: 'Manual p. 10' },
+    { title: 'Plate on the camera', text: 'Turn the stop toward the lens. Press the camera against it, then tighten the screw firmly.', pic: 'd/plate-on', source: 'Manual p. 11' },
+    { title: 'Join the plates', text: 'Fit the upper plate into the rail of the lower one until it clicks. Tighten the knob.', pic: 'd/join', source: 'Manual p. 11' },
+    { title: 'Set the width', text: 'Open the lower lever on the base, slide it out to fit the camera and lock it.', pic: 'd/width', source: 'Manual p. 12' },
+    { title: 'Onto the gimbal', text: 'Open the upper lever, press the safety lock, slide the camera in and lock the lever. Tug gently to check.', pic: 'd/onto', source: 'Manual p. 12' },
   ],
   mistakes: [
-    { sign: 'The camera twists on its plate', fix: 'Press it against the stop before you tighten the screw.', pic: 'b/twist', source: 'Manual p. 11' },
-    { sign: 'The balance is lost after a battery swap', fix: 'Loosen only the lower plate knob. Take the camera off with its upper plate, and leave the rest.', pic: 'b/battery', source: 'Manual p. 15' },
+    { sign: 'The camera twists on its plate', fix: 'Press it against the stop before you tighten the screw.', pic: 'd/twist', source: 'Manual p. 11' },
+    { sign: 'The balance is lost after a battery swap', fix: 'Loosen only the lower plate knob. Take the camera off with its upper plate, and leave the rest.', pic: 'd/battery', source: 'Manual p. 15' },
   ],
   practice: {
     task: 'Over a bed or sofa, mount the R5 and take it off again three times.',

@@ -22,7 +22,7 @@ export function ShotMedia({ lesson, section }: { lesson: Lesson; section: string
 
   return (
     <div className="resultcard">
-      {src ? <video src={src} autoPlay muted loop playsInline controls /> : <Art id={lesson.id} section={section} wide />}
+      {src ? <video src={src} autoPlay muted loop playsInline controls /> : <Art id={lesson.resultPic ?? lesson.id} section={section} wide />}
       <div className="body">
         <p className="lead">{lesson.endResult}</p>
         <div className="row">

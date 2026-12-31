@@ -177,3 +177,7 @@ label:has(.hidden:focus-visible) { outline: 3px solid var(--roll); }
 .swing { transition: transform .5s ease-out; }
 @media (prefers-reduced-motion: reduce) { .swing { transition: none; } }
 .stepcards small { display: block; margin-top: 6px; }
+
+/* Detailed step pictures take the full width of the card */
+.stepcards li.big { flex-direction: column; } .stepcards li.big .pic { width: 100%; min-height: 0; aspect-ratio: 320 / 220; }
+.gdemo svg.detail { display: block; border-radius: 14px 14px 0 0; }

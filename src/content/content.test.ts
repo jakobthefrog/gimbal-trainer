@@ -15,6 +15,7 @@ test.each(lessons)('lesson $id follows the chapter rules', (l) => {
   expect(l.settings.length).toBeGreaterThan(0)
   expect(l.practice.pass.length).toBeGreaterThan(0)
   for (const x of [...l.when, ...l.steps, ...l.mistakes]) expect(hasArt(x.pic), x.pic).toBe(true)
+  if (l.resultPic) expect(hasArt(l.resultPic), l.resultPic).toBe(true)
   // A claim about the gimbal counts as confirmed only with a source.
   for (const f of [l.mode.why, ...l.setup]) if (f.status === 'confirmed') expect(f.source, f.text).toBeTruthy()
 })

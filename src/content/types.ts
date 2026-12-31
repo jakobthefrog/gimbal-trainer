@@ -13,6 +13,8 @@ export type Lesson = {
   id: string
   /** One sentence: what the viewer sees when it works. */
   endResult: string
+  /** A detailed picture of the result, when the chapter picture is too simple. */
+  resultPic?: string
   /** `pic` names a drawing in components/art. */
   when: { title: string; pic: string }[]
   uses: string[]

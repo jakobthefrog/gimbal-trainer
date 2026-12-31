@@ -24,7 +24,7 @@ export const saveProfile: Lesson = {
     { title: 'Save a backup', text: 'On the Me tab, tap "Save a backup". Keep the file somewhere other than this phone.', pic: 'b/backup' },
   ],
   mistakes: [
-    { sign: 'The numbers do not work next time', fix: 'Something changed: focal length, filter or plate position. Check your notes, then save again.', pic: 'b/zoomed' },
+    { sign: 'The numbers do not work next time', fix: 'Something changed: focal length, filter or plate position. Check your notes, then save again.', pic: 'd/tilt-zoomed' },
     { sign: 'You read it at an angle', fix: 'Line your eye up with the mark, or use the photo.', pic: 'b/angle-read' },
   ],
   practice: {
