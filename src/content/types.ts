@@ -11,16 +11,18 @@ export type Lesson = {
   id: string
   /** One sentence: what the viewer sees when it works. */
   endResult: string
-  when: string[]
+  /** `pic` names a drawing in components/art. */
+  when: { title: string; pic: string }[]
   uses: string[]
   mode: { name: string; short: string; why: Fact }
-  setup: Fact[]
+  /** Two to four words, then the detail. */
+  setup: (Fact & { title: string })[]
   settings: Setting[]
   /** 3 to 5 steps. */
-  steps: { title: string; text: string }[]
+  steps: { title: string; text: string; pic: string }[]
   /** Exactly three, short enough for the one-screen shot card. */
   keySteps: [string, string, string]
-  mistakes: { sign: string; fix: string }[]
+  mistakes: { sign: string; fix: string; pic: string }[]
   practice: { task: string; pass: string[] }
   animation: 'push-in'
   /** Bundled stock clip in /public/media. Leave out until its licence is in media/CREDITS.md. */

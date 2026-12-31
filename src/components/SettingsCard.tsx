@@ -1,12 +1,13 @@
 import type { Setting } from '../content/types'
 import { StatusTag } from './ui'
 
+/** One tile per setting, two to a row, with the value large enough to read at arm's length. */
 export const SettingsCard = ({ settings }: { settings: Setting[] }) => (
-  <dl className="settings">
+  <dl className="tiles">
     {settings.map((s) => (
-      <div key={s.label}>
+      <div className="tile" key={s.label}>
         <dt>{s.label}</dt>
-        <dd><strong>{s.value}</strong>{s.note && <span>{s.note}</span>}<StatusTag status={s.status} /></dd>
+        <dd><strong>{s.value}</strong>{s.note && <p>{s.note}</p>}<StatusTag status={s.status} /></dd>
       </div>
     ))}
   </dl>

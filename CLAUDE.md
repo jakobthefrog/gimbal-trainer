@@ -10,8 +10,9 @@ Read `docs/gimbal-trainer-brief.md` for the full brief and `docs/mt3-pro-facts.m
   `confirmed` (with a source), `starting` (a starting point to test) or `unverified`.
 - Lessons are short, teach one thing, have one end result, and say when to use it.
 - Items marked Required in the brief stay unless Jakob agrees to a change.
-- Build in the order of section 12 of the brief. After the "Push in" lesson, get Jakob's approval of the format
-  before writing more lessons.
+- Build in the order of section 12 of the brief.
+- Jakob approved the card format of the "Push in" lesson on 2026-12-31. Every lesson uses it: result card, three
+  picture cards for when to use it, mode card and action tiles, R5 tiles, step cards, mistake cards, practice card.
 - Jakob shoots 25 fps, has the standard MT3 Pro (not the Kit), and works under both 50 Hz and 60 Hz lights.
 - Never put Jakob's location, travel plans or other personal details in this repository.
 - Bundle no YouTube videos. Every clip needs a redistributable licence and a line in `media/CREDITS.md`.
@@ -19,7 +20,8 @@ Read `docs/gimbal-trainer-brief.md` for the full brief and `docs/mt3-pro-facts.m
 
 ## Code
 - `src/content/`: all lesson text. A new lesson is a file in `lessons/` plus one line in `lessons/index.ts`.
-- `src/components/Art.tsx`: one drawn picture per chapter, showing its effect. Yellow always means movement. A new chapter needs one.
+- `src/components/art/`: the pictures. `chapters.tsx` has one drawn picture per chapter, showing its effect. Yellow always means movement. A new chapter needs one, and each lesson
+  has its own file (like `push-in.tsx`) for its steps, mistakes and uses.
 - Home and Shots are titled sections of picture cards, three per row on the phone. Jakob likes card layouts.
 - `src/screens/`: the four tabs. `src/lib/db.ts`: on-device storage (IndexedDB). Bump the version to change stores.
 - Axis readings are stored as text, because units are not confirmed.

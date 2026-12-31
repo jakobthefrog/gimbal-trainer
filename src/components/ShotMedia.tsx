@@ -2,11 +2,12 @@ import { useState } from 'react'
 import type { Lesson } from '../content/types'
 import { deleteClip, getClip, saveClip } from '../lib/db'
 import { useBlobUrl, useStored } from '../lib/hooks'
+import { Art } from './Art'
 
 const MAX_MB = 200
 
-/** The finished effect: Jakob's own clip first, then a bundled clip, then a clear "missing" marker. */
-export function ShotMedia({ lesson }: { lesson: Lesson }) {
+/** The finished effect: Jakob's own clip first, then a bundled clip, then the drawing marked "Clip missing". */
+export function ShotMedia({ lesson, section }: { lesson: Lesson; section: string }) {
   const { data: own, reload } = useStored(() => getClip(lesson.id), [lesson.id])
   const [error, setError] = useState('')
   const url = useBlobUrl(own?.blob)
@@ -20,17 +21,20 @@ export function ShotMedia({ lesson }: { lesson: Lesson }) {
   }
 
   return (
-    <div className="media">
-      {src ? <video src={src} autoPlay muted loop playsInline controls />
-        : <div className="missing"><strong>Clip missing</strong><span>The animation below shows the move for now.</span></div>}
-      <div className="row">
-        <label className="btn small ghost">
-          {own ? 'Replace my clip' : 'Use my own clip'}
-          <input className="hidden" type="file" accept="video/*" onChange={(e) => { void add(e.target.files?.[0]); e.target.value = '' }} />
-        </label>
-        {own && <button className="btn small ghost" onClick={async () => { if (confirm('Remove your clip from this lesson? The original in your gallery is not touched.')) { await deleteClip(lesson.id); await reload() } }}>Remove</button>}
+    <div className="resultcard">
+      {src ? <video src={src} autoPlay muted loop playsInline controls /> : <Art id={lesson.id} section={section} wide />}
+      <div className="body">
+        <p className="lead">{lesson.endResult}</p>
+        <div className="row">
+          {!src && <small className="grow">Clip missing</small>}
+          {own && <button className="btn small ghost" onClick={async () => { if (confirm('Remove your clip from this lesson? The original in your gallery is not touched.')) { await deleteClip(lesson.id); await reload() } }}>Remove</button>}
+          <label className="btn small ghost">
+            {own ? 'Replace my clip' : 'Use my own clip'}
+            <input className="hidden" type="file" accept="video/*" onChange={(e) => { void add(e.target.files?.[0]); e.target.value = '' }} />
+          </label>
+        </div>
+        {error && <p className="error" role="alert">{error}</p>}
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
     </div>
   )
 }
