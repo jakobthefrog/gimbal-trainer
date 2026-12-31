@@ -41,8 +41,15 @@ Vibration after powering on: auto calibration under M. Strength (p. 27). Tilted 
 - Follow speed: Slow, Medium, Fast, Custom. Response: Smooth or Tight.
 - Scenarios: Auto Rotation, Panorama, Timelapse, A/B Point Shooting.
 
+## Limits (p. 66-67, 70)
+- Load up to 2.5 kg. Camera up to 118.5 mm high and 149 mm wide, camera plus lens up to 225 mm deep.
+- Phone width 58-98 mm. Pan endless, roll 45° each way.
+- 378 x 150 x 199 mm unfolded, 216 x 295 x 65 mm folded. About 1070 g without the tripod.
+- Never run it without a camera mounted. Contains magnets. Not waterproof.
+
 ## Still unverified
 - Whether the tilt and pan arms have numbered scales, and any scale's unit. The manual is silent.
   (Fstoppers mentions a roll scale with a 3.1 mark.)
 - Which R5 functions work through the camera control cable (Hohem compatibility list).
-- Unfolded size.
+- How to fold the gimbal back up. The manual only shows unfolding.
+- The tilt range. The manual and Fstoppers give different limits.

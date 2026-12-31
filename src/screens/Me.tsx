@@ -47,10 +47,11 @@ export function Me({ justCached }: { justCached: boolean }) {
     <>
       <TopBar title="Me" />
       <h2>Badges</h2>
-      {lessons.map((l) => {
+      <div className="badgegrid">{lessons.map((l) => {
         const b = badges.find((x) => x.lessonId === l.id)
-        return <a className={`badge${b ? '' : ' locked'}`} href={`#/learn/${l.id}`} key={l.id}><span className="stamp">{b && <Icon name="check" />}</span><div><strong>{l.badge}</strong><p>{b ? `Earned ${new Date(b.earnedAt).toLocaleDateString()}` : `Finish "${chapterById(l.id)?.title}"`}</p></div></a>
-      })}
+        const c = chapterById(l.id)
+        return <a className={b ? '' : 'locked'} href={`#/learn/${l.id}`} key={l.id}><span className="stamp">{b && <Icon name="check" />}</span><strong>{l.badge}</strong><small>{b ? new Date(b.earnedAt).toLocaleDateString() : c?.short ?? c?.title}</small></a>
+      })}</div>
       <h2>My clips</h2>
       {clips.length ? clips.map((c) => <OwnClip key={c.lessonId} blob={c.blob} title={chapterById(c.lessonId)?.title ?? c.lessonId} href={lessonById(c.lessonId) ? `#/learn/${c.lessonId}` : undefined} />)
         : <p>None yet. Open a lesson and tap "Use my own clip".</p>}

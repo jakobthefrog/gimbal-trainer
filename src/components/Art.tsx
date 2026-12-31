@@ -1,8 +1,9 @@
+import { basicsArt } from './art/basics'
 import { chapterArt } from './art/chapters'
 import { pushInArt } from './art/push-in'
 
 /** All pictures: chapters by chapter id, lesson details as "lesson-id/name". */
-const art = { ...chapterArt, ...pushInArt }
+const art = { ...chapterArt, ...basicsArt, ...pushInArt }
 
 export const hasArt = (id: string) => id in art
 

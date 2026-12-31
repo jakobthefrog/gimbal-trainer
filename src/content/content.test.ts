@@ -25,3 +25,20 @@ test('every chapter has a picture and a title that fits its card', () => {
     expect((c.short ?? c.title).length, c.id).toBeLessThanOrEqual(20)
   }
 })
+
+test('shots have the three field steps, and other lessons cite the manual', () => {
+  for (const l of lessons) {
+    if (chapterById(l.id)!.shot) expect(l.keySteps, l.id).toHaveLength(3)
+    if (chapterById(l.id)!.section.id === 'A') for (const s of l.settings) if (s.status === 'confirmed') expect(s.source, s.note).toBeTruthy()
+    if (chapterById(l.id)!.section.id === 'A') expect([l.mode.why, ...l.setup, ...l.steps, ...l.mistakes].some((x) => /^Manual p\. /.test(x.source ?? '')), l.id).toBe(true)
+  }
+})
+
+test('lessons follow the outline order', () => {
+  const at = lessons.map((l) => allChapters.findIndex((c) => c.id === l.id))
+  expect(at).toEqual([...at].sort((a, b) => a - b))
+})
+
+test('mistakes fill the two-column grid', () => {
+  for (const l of lessons) expect(l.mistakes.length % 2, l.id).toBe(0)
+})

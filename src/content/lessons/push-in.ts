@@ -54,6 +54,6 @@ export const pushIn: Lesson = {
       'Each take starts and ends with a still hold',
     ],
   },
-  animation: 'push-in',
+  demo: 'push-in',
   badge: 'Smooth Approach',
 }

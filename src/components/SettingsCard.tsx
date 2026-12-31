@@ -7,7 +7,7 @@ export const SettingsCard = ({ settings }: { settings: Setting[] }) => (
     {settings.map((s) => (
       <div className="tile" key={s.label}>
         <dt>{s.label}</dt>
-        <dd><strong>{s.value}</strong>{s.note && <p>{s.note}</p>}<StatusTag status={s.status} /></dd>
+        <dd><strong>{s.value}</strong>{s.note && <p>{s.note}</p>}{s.source && <small>{s.source}</small>}<StatusTag status={s.status} /></dd>
       </div>
     ))}
   </dl>

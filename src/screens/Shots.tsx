@@ -68,7 +68,7 @@ export function ShotCard({ id }: { id: string }) {
           <div key={s.label}><small>{s.label}{s.status !== 'confirmed' && '*'}</small><strong>{s.value}</strong></div>
         ))}
       </div>
-      <ol className="steps">{lesson.keySteps.map((k) => <li key={k}><strong>{k}</strong></li>)}</ol>
+      <ol className="steps">{lesson.keySteps?.map((k) => <li key={k}><strong>{k}</strong></li>)}</ol>
       <ul className="chips" aria-label="When to use it">{lesson.when.map((w) => <li key={w.title}>{w.title}</li>)}</ul>
       <div className="row foot"><small>* Starting point, test it</small><a className="btn small ghost" href={`#/learn/${id}`}>Full lesson</a></div>
     </article>

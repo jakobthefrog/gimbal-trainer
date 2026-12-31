@@ -3,9 +3,11 @@ export type Status = 'confirmed' | 'starting' | 'unverified'
 
 export type Fact = { text: string; status: Status; source?: string }
 
-export type Setting = { label: string; value: string; note?: string; status: Status }
+export type Setting = { label: string; value: string; note?: string; status: Status; source?: string }
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
+
+export type Demo = 'push-in' | 'axes' | 'locks' | 'balance-tilt' | 'balance-roll' | 'balance-pan'
 
 export type Lesson = {
   id: string
@@ -18,13 +20,20 @@ export type Lesson = {
   /** Two to four words, then the detail. */
   setup: (Fact & { title: string })[]
   settings: Setting[]
+  /** Heading for the settings, when the lesson is not about the R5. */
+  device?: 'Phone'
   /** 3 to 5 steps. */
-  steps: { title: string; text: string; pic: string }[]
-  /** Exactly three, short enough for the one-screen shot card. */
-  keySteps: [string, string, string]
-  mistakes: { sign: string; fix: string; pic: string }[]
+  steps: { title: string; text: string; pic: string; source?: string }[]
+  /** For shots only. Exactly three, short enough for the one-screen shot card. */
+  keySteps?: [string, string, string]
+  mistakes: { sign: string; fix: string; pic: string; source?: string }[]
   practice: { task: string; pass: string[] }
-  animation: 'push-in'
+  /** The moving or hands-on picture above the steps. */
+  demo?: Demo
+  /** Photos still needed from Jakob before a fact can be shown. */
+  photoNeeded?: string
+  /** Where in the app to use this next. */
+  link?: { label: string; href: string }
   /** Bundled stock clip in /public/media. Leave out until its licence is in media/CREDITS.md. */
   clip?: string
   badge: string

@@ -1,11 +1,13 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Art } from '../components/Art'
+import { AxisDemo, BalanceDemo } from '../components/GimbalDemo'
 import { JumpBar } from '../components/JumpBar'
 import { PushInAnimation } from '../components/PushInAnimation'
 import { SettingsCard } from '../components/SettingsCard'
 import { ShotMedia } from '../components/ShotMedia'
-import { Icon, StatusTag, TopBar } from '../components/ui'
+import { Icon, Notice, StatusTag, TopBar } from '../components/ui'
 import { lessonById } from '../content/lessons'
+import type { Demo } from '../content/types'
 import { chapterById } from '../content/sections'
 import { earnBadge, listBadges, removeBadge } from '../lib/db'
 import { useStored } from '../lib/hooks'
@@ -14,6 +16,17 @@ const JUMPS = [
   { id: 'result', label: 'Result' }, { id: 'setup', label: 'Gimbal' }, { id: 'settings', label: 'R5' },
   { id: 'steps', label: 'Steps' }, { id: 'mistakes', label: 'Mistakes' }, { id: 'practice', label: 'Practice' },
 ]
+
+function LessonDemo({ demo }: { demo: Demo }) {
+  switch (demo) {
+    case 'push-in': return <PushInAnimation />
+    case 'axes': return <AxisDemo />
+    case 'locks': return <AxisDemo withLock />
+    case 'balance-tilt': return <BalanceDemo views={['lensup', 'side']} />
+    case 'balance-roll': return <BalanceDemo views={['back']} />
+    case 'balance-pan': return <BalanceDemo views={['top']} />
+  }
+}
 
 const Part = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
   <section className="lsection" id={`section-${id}`}><header><h2>{title}</h2></header>{children}</section>
@@ -24,6 +37,8 @@ export function LessonScreen({ id }: { id: string }) {
   const chapter = chapterById(id)
   const { data: badges = [], reload } = useStored(listBadges)
   const [passed, setPassed] = useState<number[]>([])
+  const device = lesson?.device ?? 'R5'
+  const jumps = useMemo(() => JUMPS.map((j) => (j.id === 'settings' ? { ...j, label: device } : j)), [device])
   if (!chapter) return <TopBar title="Lesson not found" back="#/learn" />
   const section = chapter.section.id
   if (!lesson) return <><TopBar title={chapter.title} back="#/learn" /><div className="artframe"><Art id={id} section={section} /></div><p className="lead">This lesson is not written yet.</p></>
@@ -33,7 +48,7 @@ export function LessonScreen({ id }: { id: string }) {
   return (
     <article className="lesson">
       <TopBar title={chapter.title} back="#/learn">{badge && <span className="stamp tiny" role="img" aria-label="Badge earned"><Icon name="check" /></span>}</TopBar>
-      <JumpBar items={JUMPS} />
+      <JumpBar items={jumps} />
 
       <Part id="result" title="End result">
         <ShotMedia lesson={lesson} section={section} />
@@ -53,20 +68,21 @@ export function LessonScreen({ id }: { id: string }) {
         </ul>
       </Part>
 
-      <Part id="settings" title="R5 settings"><SettingsCard settings={lesson.settings} /></Part>
+      <Part id="settings" title={`${device} settings`}><SettingsCard settings={lesson.settings} /></Part>
 
       <Part id="steps" title="How to do it">
-        <PushInAnimation />
+        {lesson.demo && <LessonDemo demo={lesson.demo} />}
         <ol className="stepcards">
           {lesson.steps.map((s, i) => (
-            <li key={s.title}><div className={`pic art-${section}`}><Art id={s.pic} section={section} stand /></div><div><strong><b>{i + 1}</b>{s.title}</strong><p>{s.text}</p></div></li>
+            <li key={s.title}><div className={`pic art-${section}`}><Art id={s.pic} section={section} stand /></div><div><strong><b>{i + 1}</b>{s.title}</strong><p>{s.text}</p>{s.source && <small>{s.source}</small>}</div></li>
           ))}
         </ol>
+        {lesson.photoNeeded && <Notice title="Photo needed">{lesson.photoNeeded}</Notice>}
       </Part>
 
       <Part id="mistakes" title="Common mistakes">
         <ul className="tiles">
-          {lesson.mistakes.map((m) => <li className="tile fix" key={m.sign}><div className="pic"><Art id={m.pic} section={section} /></div><strong>{m.sign}</strong><p>{m.fix}</p></li>)}
+          {lesson.mistakes.map((m) => <li className="tile fix" key={m.sign}><div className="pic"><Art id={m.pic} section={section} /></div><strong>{m.sign}</strong><p>{m.fix}</p>{m.source && <small>{m.source}</small>}</li>)}
         </ul>
       </Part>
 
@@ -92,6 +108,7 @@ export function LessonScreen({ id }: { id: string }) {
             ? <button className="btn wide ghost" onClick={async () => { if (confirm('Remove this badge and practise again?')) { await removeBadge(id); setPassed([]); await reload() } }}>Practise again</button>
             : <button className="btn wide" disabled={left > 0} onClick={async () => { await earnBadge(id); await reload() }}>{left > 0 ? `Tick ${left} more to finish` : 'Mark complete'}</button>}
         </div>
+        {lesson.link && <a className="btn wide ghost" href={lesson.link.href}>{lesson.link.label}</a>}
         {chapter.shot && <a className="btn wide ghost" href={`#/shots/${id}`}>Open the field card</a>}
       </Part>
     </article>

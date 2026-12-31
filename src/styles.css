@@ -162,3 +162,18 @@ label:has(.hidden:focus-visible) { outline: 3px solid var(--roll); }
 .practicecard .badge { margin-top: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 0; list-style: none; } .chips li { padding: 3px 10px; border-radius: 8px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: 15px; }
 @media (min-width: 760px) { main:has(.lesson) { max-width: 760px; } }
+
+/* Badges on Me: three to a row */
+.badgegrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.badgegrid a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px 12px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--ink); text-align: center; text-decoration: none; }
+.badgegrid strong { margin-top: 4px; font-size: 15px; line-height: 1.2; } .badgegrid small { font-size: 13px; line-height: 1.25; } .badgegrid .locked strong { font-weight: 500; }
+
+/* Hands-on gimbal demos */
+.gdemo { padding-bottom: 12px; } .gdemo .controls { padding: 10px 14px 0; }
+.gdemo .seg { display: flex; } .gdemo .seg button { flex: 1; }
+.gdemo .seg + .seg { margin-top: 8px; }
+.gdemo input { display: block; width: 100%; height: 52px; accent-color: var(--pan); }
+.gdemo .says { min-height: 74px; } .gdemo .says strong { display: block; font-size: 19px; } .gdemo .says .ok { color: var(--pan); }
+.swing { transition: transform .5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .swing { transition: none; } }
+.stepcards small { display: block; margin-top: 6px; }
