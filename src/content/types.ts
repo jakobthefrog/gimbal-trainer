@@ -8,6 +8,7 @@ export type Setting = { label: string; value: string; note?: string; status: Sta
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
 export type Demo = 'push-in' | 'axes' | 'locks' | 'balance-tilt' | 'balance-roll' | 'balance-pan'
+  | 'mode-PF' | 'mode-PTF' | 'mode-POV' | 'mode-S' | 'mode-custom' | 'mode-all' | 'inception'
 
 export type Lesson = {
   id: string

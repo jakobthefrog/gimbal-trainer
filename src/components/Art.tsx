@@ -1,11 +1,15 @@
 import { basicsArt } from './art/basics'
 import { chapterArt } from './art/chapters'
-import { detailArt } from './art/detail'
+import { detailArt as setupArt } from './art/detail'
+import { modeArt } from './art/modes'
 import { D_H, D_W } from './art/mt3'
 import { pushInArt } from './art/push-in'
 
 /** All pictures: chapters by chapter id, lesson details as "lesson-id/name". */
 const art = { ...chapterArt, ...basicsArt, ...pushInArt }
+
+/** Setup pictures (d/...) and mode pictures (m/...). */
+const detailArt = { ...setupArt, ...modeArt }
 
 export const hasArt = (id: string) => id in art || id in detailArt
 /** Detailed pictures need the full width of a card. */

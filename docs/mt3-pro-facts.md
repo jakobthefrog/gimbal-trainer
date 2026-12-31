@@ -12,10 +12,21 @@ Source link: https://m.media-amazon.com/images/I/B1BTeWVrVRL.pdf (the link in th
 | POV | follows | follows | follows | action, immersive footage |
 | Custom | choose | choose | choose | choosing follow per axis |
 | All Lock (L) | off | off | off | static framing, time-lapse, precise composition |
-| Sport (S) | faster follow speed | | | fast subjects |
-| Inception (ICP) | 360° endless spin on the pan axis, gimbal held horizontally | | | artistic perspective changes |
+| Sport (S) | follows, faster | follows, faster | follows, faster | fast subjects |
+| Inception (ICP) | 360° endless spin, gimbal held horizontally | locked | locked | artistic perspective changes |
 
-The manual does not say which axes follow in Sport. Unverified.
+The Sport and Inception axes come from the manual's drawings (green arrows follow, red padlocks hold), not its text.
+In the PTF drawing tilt has a red padlock, but the text and p. 42 say it follows. Treated as a misprint.
+Custom shows five icons, read as: tilt, roll, tilt + roll, pan + roll, none. Unverified.
+
+## Remote and AI tracking (p. 34, 39-40, 50-56)
+- Attached, the remote powers on, pairs and charges with the gimbal. Detached, it is powered on separately and then pairs.
+- Slot lights, top to bottom: Bluetooth, gimbal battery, remote connection (solid green = connected).
+- Pair by hand: side roller five times and the remote's side button five times.
+- The AI camera has its own switch near the top of the tilt arm. It must be on for tracking and the fill light.
+- Swipe right for the live picture. Double-tap to track (green frame), triple-tap to stop.
+- Range 0.5-7 m, up to 15 m for large targets. Hand signals 0.5-5 m: OK sign starts, open palm stops.
+- The live picture is the AI camera's, not the R5's. Hold the side button to line them up.
 
 ## Buttons (p. 26, 33-34)
 - Power: hold 3 s on/off. Press twice for standby, twice again to leave it.
@@ -48,6 +59,10 @@ Vibration after powering on: auto calibration under M. Strength (p. 27). Tilted 
 - Never run it without a camera mounted. Contains magnets. Not waterproof.
 
 ## Still unverified
+- How the remote is released, and its power button. The manual shows neither.
+- How the Inception spin starts and stops. Other Hohem models use the joystick or start by themselves.
+- Whether letting go of the trigger ends Sport. The manual says so only for All Lock.
+- What the Custom screen looks like.
 - Whether the tilt and pan arms have numbered scales, and any scale's unit. The manual is silent.
   (Fstoppers mentions a roll scale with a 3.1 mark.)
 - Which R5 functions work through the camera control cable (Hohem compatibility list).

@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Art, isDetail } from '../components/Art'
 import { AxisDemo, BalanceDemo } from '../components/GimbalDemo'
+import { InceptionDemo, ModeDemo } from '../components/ModeDemo'
 import { JumpBar } from '../components/JumpBar'
 import { PushInAnimation } from '../components/PushInAnimation'
 import { SettingsCard } from '../components/SettingsCard'
@@ -25,6 +26,13 @@ function LessonDemo({ demo }: { demo: Demo }) {
     case 'balance-tilt': return <BalanceDemo views={['lensup', 'side']} />
     case 'balance-roll': return <BalanceDemo views={['back']} />
     case 'balance-pan': return <BalanceDemo views={['topAcross']} />
+    case 'mode-PF': return <ModeDemo modes={['PF']} />
+    case 'mode-PTF': return <ModeDemo modes={['PTF']} start="tilt" />
+    case 'mode-POV': return <ModeDemo modes={['POV']} start="roll" />
+    case 'mode-S': return <ModeDemo modes={['S']} />
+    case 'mode-custom': return <ModeDemo modes={[]} />
+    case 'mode-all': return <ModeDemo modes={['PF', 'PTF', 'POV', 'L']} />
+    case 'inception': return <InceptionDemo />
   }
 }
 

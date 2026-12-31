@@ -10,3 +10,15 @@ export const readyToShoot: Setting[] = [
   { label: 'Battery and card', value: 'In', note: 'Balance with the weight you will shoot with', status: 'starting' },
   { label: 'Lens cap', value: 'Off', note: 'Filter on, if you will use one', status: 'starting' },
 ]
+
+/** Every mode lesson starts here. The gimbal is on, so it must be balanced and unlocked. */
+export const ready: Lesson['setup'][number] = { title: 'Balanced, all unlocked', text: 'Open all three motor locks before you power on.', status: 'confirmed', source: 'Manual p. 26' }
+export const pressM = (short: string): Lesson['setup'][number] => ({ title: 'Press M', text: `Until the screen shows ${short}. You can also pick it on the touchscreen.`, status: 'confirmed', source: 'Manual p. 33, 42-44' })
+
+/** Settings for practising a mode. Enough to judge the movement. */
+export const practiceSettings = (focal: string, focalNote: string): Setting[] => [
+  { label: 'Frame rate', value: '25 fps', note: 'Your usual', status: 'confirmed' },
+  { label: 'Shutter', value: '1/50', note: 'Under 60 Hz lights, test 1/60 if you see flicker', status: 'starting' },
+  { label: 'Focal length', value: focal, note: focalNote, status: 'starting' },
+  { label: 'Focus', value: 'Servo AF', note: 'Subject detection on', status: 'starting' },
+]

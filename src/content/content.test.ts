@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { hasArt } from '../components/Art'
 import { lessons } from './lessons'
+import { MODES } from './modes'
 import { allChapters, chapterById } from './sections'
 
 test('chapter ids are unique', () => {
@@ -31,7 +32,7 @@ test('shots have the three field steps, and other lessons cite the manual', () =
   for (const l of lessons) {
     if (chapterById(l.id)!.shot) expect(l.keySteps, l.id).toHaveLength(3)
     if (chapterById(l.id)!.section.id === 'A') for (const s of l.settings) if (s.status === 'confirmed') expect(s.source, s.note).toBeTruthy()
-    if (chapterById(l.id)!.section.id === 'A') expect([l.mode.why, ...l.setup, ...l.steps, ...l.mistakes].some((x) => /^Manual p\. /.test(x.source ?? '')), l.id).toBe(true)
+    if ('AB'.includes(chapterById(l.id)!.section.id)) expect([l.mode.why, ...l.setup, ...l.steps, ...l.mistakes].some((x) => /^Manual p\. /.test(x.source ?? '')), l.id).toBe(true)
   }
 })
 
@@ -42,4 +43,11 @@ test('lessons follow the outline order', () => {
 
 test('mistakes fill the two-column grid', () => {
   for (const l of lessons) expect(l.mistakes.length % 2, l.id).toBe(0)
+})
+
+test('modes follow the axes shown in the manual p. 48-49', () => {
+  expect(MODES.PF.follows).toEqual(['pan'])
+  expect(MODES.PTF.follows).toEqual(['pan', 'tilt'])
+  expect(MODES.POV.follows).toEqual(['pan', 'tilt', 'roll'])
+  expect(MODES.L.follows).toEqual([])
 })

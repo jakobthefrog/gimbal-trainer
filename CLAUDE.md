@@ -24,7 +24,9 @@ Read `docs/gimbal-trainer-brief.md` for the full brief and `docs/mt3-pro-facts.m
   has its own file (like `push-in.tsx`) for its steps, mistakes and uses. Section A's setup pictures
   are detailed (320 x 220, ids `d/...`): `mt3.tsx` draws the gimbal from the side, behind and above plus the close-ups, `detail.tsx` holds the
   pictures. Yellow there also marks the part to touch. `basics.tsx` keeps the small icons.
+  Section B's pictures are in `modes.tsx` (ids `m/...`, same canvas): `View` shows what the camera films.
 - `src/components/GimbalDemo.tsx`: the hands-on axis and balance demos. They teach direction only, never numbers.
+- `src/content/modes.ts`: which axes follow in each mode. `src/components/ModeDemo.tsx` is the try-it demo built on it.
 - Home and Shots are titled sections of picture cards, three per row on the phone. Jakob likes card layouts.
 - `src/screens/`: the four tabs. `src/lib/db.ts`: on-device storage (IndexedDB). Bump the version to change stores.
 - Axis readings are stored as text, because units are not confirmed.

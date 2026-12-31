@@ -145,7 +145,9 @@ export const Base = ({ c = (_: Part, f: string) => f, out = 0 }: { c?: (p: Part,
 )
 
 /** From behind, as you stand with it. The roll motor is the centre. */
-export function Behind({ x, y, k = 1, rot = 0, slide = 0, on = [], open = [], o = 1, load = 'camera', legs, only, out = 0 }: Rig & {
+export function Behind({ x, y, k = 1, rot = 0, slide = 0, on = [], open = [], o = 1, load = 'camera', legs, only, out = 0, bare }: Rig & {
+  /** The remote is taken off, so its slot shows (manual p. 2). */
+  bare?: boolean
   /** The roll arm, with the camera. */
   slide?: number
   load?: 'camera' | 'phone' | 'phone-upright' | 'base' | 'none'
@@ -161,7 +163,8 @@ export function Behind({ x, y, k = 1, rot = 0, slide = 0, on = [], open = [], o 
           <path d="M-15 41H15V88Q13 130 16 190H-16Q-13 130 -15 88z" fill={c('handle', M2)} />
           <path d="M-12 100H12M-12 107H12M-12 114H12M-12 121H12M-12 128H12" stroke={M3} />
           <rect x="-24" y="46" width="9" height="20" rx="3" fill={c('roller', M3)} />
-          <rect x="-13" y="44" width="26" height="46" rx="5" fill={c('remote', C1)} /><rect x="-9.500" y="48" width="19" height="19" rx="2" fill={GLASS} /><circle cx="-5" cy="77" r="4.500" fill={C3} /><circle cx="6" cy="80" r="3.500" fill={C3} /><rect x="1" y="70" width="8" height="4" rx="2" fill={C3} />
+          {bare ? <><rect x="-13" y="44" width="26" height="46" rx="4" fill={M3} /><path d="M5 54V78" stroke="#e8c15a" strokeWidth="3" strokeDasharray="2.5 2.5" strokeLinecap="butt" /><circle cx="-4" cy="58" r="1.8" fill="#3b9dff" /><circle cx="-4" cy="66" r="1.8" fill={OK} /><circle cx="-4" cy="74" r="1.8" fill={OK} /></>
+            : <><rect x="-13" y="44" width="26" height="46" rx="5" fill={c('remote', C1)} /><rect x="-9.500" y="48" width="19" height="19" rx="2" fill={GLASS} /><circle cx="-5" cy="77" r="4.500" fill={C3} /><circle cx="6" cy="80" r="3.500" fill={C3} /><rect x="1" y="70" width="8" height="4" rx="2" fill={C3} /></>}
           <rect x="-14" y="33" width="28" height="9" rx="2" fill={c('pan-motor', M3)} />
           <path d="M-7 12H9L13 25H22V34H-7z" fill={c('pan-arm', M1)} />
           <rect x="-4" y="17" width="10" height="8" rx="1.500" fill={M3} /><rect x="-2.500" y={open.includes('roll') ? 21 : 18} width="7" height="3" fill={c('roll-lock', W)} />

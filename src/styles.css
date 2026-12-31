@@ -181,3 +181,5 @@ label:has(.hidden:focus-visible) { outline: 3px solid var(--roll); }
 /* Detailed step pictures take the full width of the card */
 .stepcards li.big { flex-direction: column; } .stepcards li.big .pic { width: 100%; min-height: 0; aspect-ratio: 320 / 220; }
 .gdemo svg.detail { display: block; border-radius: 14px 14px 0 0; }
+/* The mode card is inverted, so its tag takes the card's own text colour. */
+.modecard .tag { color: inherit; border-color: currentColor; background: none; }
