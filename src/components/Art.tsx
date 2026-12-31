@@ -1,32 +1,23 @@
 import { basicsArt } from './art/basics'
-import { chapterArt } from './art/chapters'
+import { coverArt } from './art/covers'
 import { detailArt as setupArt } from './art/detail'
 import { modeArt } from './art/modes'
 import { D_H, D_W } from './art/mt3'
 import { pushInArt } from './art/push-in'
+import { Backdrop } from './art/shapes'
 
-/** All pictures: chapters by chapter id, lesson details as "lesson-id/name". */
-const art = { ...chapterArt, ...basicsArt, ...pushInArt }
-
+/** Small icons on a 120 x 100 canvas, as "lesson-id/name" or "b/name". */
+const icons = { ...basicsArt, ...pushInArt }
 /** Setup pictures (d/...) and mode pictures (m/...). */
 const detailArt = { ...setupArt, ...modeArt }
 
-export const hasArt = (id: string) => id in art || id in detailArt
+export const hasArt = (id: string) => id in icons || id in detailArt || id in coverArt
 /** Detailed pictures need the full width of a card. */
 export const isDetail = (id: string) => id in detailArt
 
-/** `stand` shows the whole picture resting on the bottom edge. The default fills its box and may crop. */
-export function Art({ id, section, wide = false, stand = false }: { id: string; section: string; wide?: boolean; stand?: boolean }) {
-  if (isDetail(id)) return (
-    <svg className={`art art-${section}`} viewBox={`0 0 ${D_W} ${D_H}`} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <rect width={D_W} height={D_H} fill="var(--art-a)" />
-      {detailArt[id]}
-    </svg>
-  )
-  return (
-    <svg className={`art art-${section}`} viewBox={wide ? '-40 0 200 100' : '0 0 120 100'} aria-hidden="true" preserveAspectRatio={stand ? 'xMidYMax meet' : 'xMidYMid slice'}>
-      <rect x="-40" width="200" height="100" fill="var(--art-a)" />
-      {art[id]}
-    </svg>
-  )
+/** Covers use the chapter id. `stand` shows a whole icon resting on the bottom edge. The default fills its box and may crop. */
+export function Art({ id, section, stand = false }: { id: string; section: string; stand?: boolean }) {
+  if (id in coverArt) return <svg className={`art art-${section}`} viewBox="0 0 240 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">{coverArt[id]}</svg>
+  if (isDetail(id)) return <svg className={`art art-${section}`} viewBox={`0 0 ${D_W} ${D_H}`} aria-hidden="true" preserveAspectRatio="xMidYMid slice"><Backdrop w={D_W} h={D_H} />{detailArt[id]}</svg>
+  return <svg className={`art art-${section}`} viewBox="0 0 120 100" aria-hidden="true" preserveAspectRatio={stand ? 'xMidYMax meet' : 'xMidYMid slice'}>{/* Larger than the canvas, because a standing icon leaves room above it. */}<Backdrop x={-40} y={-80} w={200} h={220} />{icons[id]}</svg>
 }

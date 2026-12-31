@@ -6,6 +6,7 @@ import { LessonScreen } from './screens/Lesson'
 import { ShotCard, Shots } from './screens/Shots'
 import { Balance, ProfileEdit, ProfileUse } from './screens/Balance'
 import { Me } from './screens/Me'
+import { Paints } from './components/art/paints'
 import { Icon, type IconName } from './components/ui'
 
 const TABS: { id: string; label: string; icon: IconName }[] = [
@@ -23,6 +24,7 @@ export function App() {
 
   return (
     <>
+      <Paints />
       {needRefresh && (
         <div className="banner" role="status">
           <span>A new version is ready.</span>

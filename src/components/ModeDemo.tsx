@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Backdrop } from './art/shapes'
 import { AXIS_NAMES, followsIn, type Axis, type ModeId } from '../content/modes'
 import { Horizontal, Pose, View } from './art/modes'
 
@@ -22,7 +23,7 @@ export function ModeDemo({ modes, start = 'pan' }: { modes: ModeId[]; start?: Ax
   return (
     <figure className="anim gdemo">
       <svg className="art-B detail" viewBox="0 0 320 220" role="img" aria-label={`${FROM[axis]}: the camera ${follows ? 'follows the handle' : 'holds still'}.`}>
-        <rect width="320" height="220" fill="var(--art-a)" />
+        <Backdrop w={320} h={220} />
         <Pose axis={axis} {...POS[axis]} k={0.6} h={push} c={c} />
         <View x={194} y={64} w={112} {...{ [axis]: c }} />
         <text x="14" y="24" fontSize="13" fontWeight="700" fill="#fff">{FROM[axis]}</text>
@@ -50,7 +51,7 @@ export function InceptionDemo() {
   return (
     <figure className="anim gdemo">
       <svg className="art-B detail" viewBox="0 0 320 220" role="img" aria-label="Handle held level. The picture spins around its centre.">
-        <rect width="320" height="220" fill="var(--art-a)" />
+        <Backdrop w={320} h={220} />
         <Horizontal x={128} y={124} k={0.6} /><View x={194} y={64} w={112} roll={turn} />
         <text x="14" y="24" fontSize="13" fontWeight="700" fill="#fff">From the side, handle level</text>
         <text x="250" y="158" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">What you film</text>

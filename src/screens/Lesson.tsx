@@ -6,7 +6,7 @@ import { JumpBar } from '../components/JumpBar'
 import { PushInAnimation } from '../components/PushInAnimation'
 import { SettingsCard } from '../components/SettingsCard'
 import { ShotMedia } from '../components/ShotMedia'
-import { Icon, Notice, StatusTag, TopBar } from '../components/ui'
+import { Eyebrow, Icon, Notice, StatusTag, TopBar } from '../components/ui'
 import { lessonById } from '../content/lessons'
 import type { Demo } from '../content/types'
 import { chapterById } from '../content/sections'
@@ -55,16 +55,16 @@ export function LessonScreen({ id }: { id: string }) {
 
   return (
     <article className="lesson">
-      <TopBar title={chapter.title} back="#/learn">{badge && <span className="stamp tiny" role="img" aria-label="Badge earned"><Icon name="check" /></span>}</TopBar>
+      <TopBar title={section === 'A' || section === 'B' ? chapter.section.nav : chapter.section.title} plain back="#/learn">{badge && <span className="stamp tiny" role="img" aria-label="Badge earned"><Icon name="check" /></span>}</TopBar>
       <JumpBar items={jumps} />
 
-      <Part id="result" title="End result">
-        <ShotMedia lesson={lesson} section={section} />
+      <section className="lsection first" id="section-result">
+        <ShotMedia lesson={lesson} section={section} title={<><Eyebrow>{`Lesson ${chapter.section.chapters.findIndex((c) => c.id === id) + 1} of ${chapter.section.chapters.length}`}</Eyebrow><h1>{chapter.title}</h1></>} />
         <h3>When to use it</h3>
         <ul className="cards">
           {lesson.when.map((w) => <li className="infocard" key={w.title}><div className="pic"><Art id={w.pic} section={section} /></div><strong>{w.title}</strong></li>)}
         </ul>
-      </Part>
+      </section>
 
       <Part id="setup" title="Gimbal setup">
         <div className="modecard">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Art } from '../components/Art'
 import { Icon, Notice, TopBar } from '../components/ui'
 import { balanceSteps } from '../content/balance'
 import { deleteProfile, emptyProfile, getProfile, listProfiles, saveProfile, type AxisPhoto, type Profile } from '../lib/db'
@@ -15,7 +16,8 @@ export function Balance() {
       <ul className="list">
         {profiles?.map((p) => (
           <li key={p.id} className="profile">
-            <a href={`#/balance/${p.id}`}><span className="grow"><strong>{p.name || 'Unnamed profile'}</strong><small>{[p.camera, p.lens].filter(Boolean).join(', ')}</small></span><span className="count">{filled(p)}/4</span></a>
+            <a className="cover" href={`#/balance/${p.id}`} aria-hidden="true" tabIndex={-1}><Art id={/phone|pixel/i.test(`${p.name} ${p.camera}`) ? 'mount-phone' : 'balance-tilt'} section="A" /></a>
+            <a href={`#/balance/${p.id}`}><span className="grow"><strong>{p.name || 'Unnamed profile'}</strong><small>{[p.camera, p.lens].filter(Boolean).join(', ')}</small></span><span className="count">{filled(p)} of 4</span></a>
             {filled(p) > 0 ? <a className="btn wide" href={`#/balance/${p.id}/use`}>Set up with these numbers</a>
               : <a className="btn wide ghost" href={`#/balance/${p.id}`}>Add your numbers</a>}
           </li>

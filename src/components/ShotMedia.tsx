@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Lesson } from '../content/types'
 import { deleteClip, getClip, saveClip } from '../lib/db'
 import { useBlobUrl, useStored } from '../lib/hooks'
@@ -7,7 +7,7 @@ import { Art } from './Art'
 const MAX_MB = 200
 
 /** The finished effect: Jakob's own clip first, then a bundled clip, then the drawing marked "Clip missing". */
-export function ShotMedia({ lesson, section }: { lesson: Lesson; section: string }) {
+export function ShotMedia({ lesson, section, title }: { lesson: Lesson; section: string; title: ReactNode }) {
   const { data: own, reload } = useStored(() => getClip(lesson.id), [lesson.id])
   const [error, setError] = useState('')
   const url = useBlobUrl(own?.blob)
@@ -21,9 +21,11 @@ export function ShotMedia({ lesson, section }: { lesson: Lesson; section: string
   }
 
   return (
-    <div className="resultcard">
-      {src ? <video src={src} autoPlay muted loop playsInline controls /> : <Art id={lesson.resultPic ?? lesson.id} section={section} wide />}
+    <div className={`hero${lesson.resultPic ? ' flat' : ''}`}>
+      <div className="cover">
+      {src ? <video src={src} autoPlay muted loop playsInline controls /> : <Art id={lesson.resultPic ?? lesson.id} section={section} />}</div>
       <div className="body">
+        {title}
         <p className="lead">{lesson.endResult}</p>
         <div className="row">
           {!src && <small className="grow">Clip missing</small>}

@@ -46,6 +46,7 @@ export function Me({ justCached }: { justCached: boolean }) {
   return (
     <>
       <TopBar title="Me" />
+      <dl className="stats">{[[badges.length, 'Badges'], [lessons.length, 'Lessons ready'], [clips.length, 'My clips']].map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
       <h2>Badges</h2>
       <div className="badgegrid">{lessons.map((l) => {
         const b = badges.find((x) => x.lessonId === l.id)

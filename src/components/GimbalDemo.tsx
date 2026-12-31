@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Backdrop } from './art/shapes'
 import { Above, Behind, EDGE, Holder, M2, Mt3 } from './art/mt3'
 
 /** lensup: lens to the sky. side: lens to the right. back: standing behind it. top: from above, lens away from you. topAcross: from above, lens to your left, handle leaning away. */
@@ -12,7 +13,7 @@ const label = { lensup: 'Seen from the side, lens up', side: 'Seen from the side
 function Swing({ view, angle, shift = 0 }: { view: View; angle: number; shift?: number }) {
   return (
     <svg className="art-A detail" viewBox="0 0 320 220" role="img" aria-label={`${label[view]}. The camera turns on the ${AXIS[view]} axis.`}>
-      <rect width="320" height="220" fill="var(--art-a)" />
+      <Backdrop w={320} h={220} />
       {view === 'lensup' && <Mt3 x={150} y={98} rot={angle - 90} slide={shift * 0.6} open={['tilt']} on={['tilt-motor']} />}
       {view === 'side' && <Mt3 x={150} y={98} rot={angle} plate={shift} open={['tilt']} on={['tilt-motor']} />}
       {view === 'back' && <Behind x={146} y={140} rot={angle * 0.8} slide={shift} open={['roll']} on={['roll-motor']} />}

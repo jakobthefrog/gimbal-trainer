@@ -77,3 +77,6 @@ export const Follow = ({ pan, tilt, roll }: { pan?: boolean; tilt?: boolean; rol
     {roll && <><Arr from={[24, 34]} to={[46, 13]} via={[29, 18]} /></>}
   </>
 )
+
+/** Section colour with light on it. */
+export const Backdrop = ({ x = 0, y = 0, w, h }: { x?: number; y?: number; w: number; h: number }) => <><rect x={x} y={y} width={w} height={h} fill="var(--art-a)" /><rect x={x} y={y} width={w} height={h} fill="url(#p-spot)" /></>

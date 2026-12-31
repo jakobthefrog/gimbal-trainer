@@ -12,10 +12,10 @@ export function LessonCard({ chapter: c, section, to, earned, mode }: { chapter:
         <div className="pic">
           <Art id={c.id} section={section} />
           {mode && <b className="cardmode">{mode}</b>}
+          {earned && <span className="stamp mini" role="img" aria-label="Badge earned"><Icon name="check" /></span>}
         </div>
         <span className="name">{c.short ?? c.title}</span>
         <span className="state">{earned ? 'Done' : ready ? (to === 'shots' ? 'Open' : 'Start') : 'Soon'}</span>
-        {earned && <span className="stamp mini" role="img" aria-label="Badge earned"><Icon name="check" /></span>}
       </a>
     </li>
   )

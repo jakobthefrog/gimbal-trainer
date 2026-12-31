@@ -15,15 +15,16 @@ const PATHS = {
 export type IconName = keyof typeof PATHS
 
 export const Icon = ({ name }: { name: IconName }) => (
-  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d={PATHS[name]} />
   </svg>
 )
 
-export const TopBar = ({ title, back, children }: { title: string; back?: string; children?: ReactNode }) => (
+/** `plain`: a small label, for pages with their own large heading further down. */
+export const TopBar = ({ title, back, plain, children }: { title: string; back?: string; plain?: boolean; children?: ReactNode }) => (
   <header className="top">
     {back && <a className="iconbtn" href={back} aria-label="Back"><Icon name="back" /></a>}
-    <h1>{title}</h1>
+    {plain ? <p className="where">{title}</p> : <h1>{title}</h1>}
     {children}
   </header>
 )
@@ -32,6 +33,9 @@ export const TopBar = ({ title, back, children }: { title: string; back?: string
 export const StatusTag = ({ status }: { status: Status }) =>
   status === 'confirmed' ? null
     : <span className={`tag ${status}`}>{status === 'starting' ? 'Starting point' : 'Unverified'}</span>
+
+/** Small uppercase line above a heading. */
+export const Eyebrow = ({ children }: { children: ReactNode }) => <p className="eyebrow">{children}</p>
 
 export const Notice = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className="notice"><strong>{title}</strong><p>{children}</p></div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { PushInAnimation } from '../components/PushInAnimation'
 import { LessonCard } from '../components/LessonCard'
-import { TopBar } from '../components/ui'
+import { Eyebrow, TopBar } from '../components/ui'
 import { lessonById } from '../content/lessons'
 import { allChapters, chapterById } from '../content/sections'
 import { listBadges } from '../lib/db'
@@ -32,8 +32,10 @@ export function Shots() {
     <div className="home">
       <TopBar title="Shots" />
       <input className="search" type="search" placeholder="Find a shot" aria-label="Find a shot" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="pills" role="group" aria-label="Level">
+        {['', ...levels].map((l) => <button key={l} aria-pressed={level === l} onClick={() => setLevel(l)}>{l || 'All'}</button>)}
+      </div>
       <div className="filters">
-        {pick('Level', level, setLevel, 'Any level', levels)}
         {pick('Mode', mode, setMode, 'Any mode', modes)}
         {pick('Use', use, setUse, 'Any use', uses)}
       </div>
@@ -41,8 +43,8 @@ export function Shots() {
         const group = hits.filter((s) => s.section.difficulty === l)
         return group.length > 0 && (
           <section key={l} className="lsection">
-            <header><h2 className="grow">{l}</h2></header>
-            <ul className="cards">
+            <header><Eyebrow>{`${group.length} ${group.length === 1 ? 'shot' : 'shots'}`}</Eyebrow><h2>{l}</h2></header>
+            <ul className="cards two">
               {group.map((s) => <LessonCard key={s.id} chapter={s} section={s.section.id} to="shots" earned={done.has(s.id) && !!s.lesson} mode={s.lesson?.mode.short} />)}
             </ul>
           </section>

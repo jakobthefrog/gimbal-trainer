@@ -1,7 +1,7 @@
 import { Art } from '../components/Art'
 import { JumpBar } from '../components/JumpBar'
 import { LessonCard } from '../components/LessonCard'
-import { Icon, TopBar } from '../components/ui'
+import { Eyebrow, Icon, TopBar } from '../components/ui'
 import { lessonById, lessons } from '../content/lessons'
 import { chapterById, sections } from '../content/sections'
 import { listBadges, type Badge } from '../lib/db'
@@ -22,30 +22,33 @@ export function Learn() {
 
   return (
     <div className="home">
-      <TopBar title="Learn">
+      <TopBar title="Gimbal Trainer">
         <a className={`badgecount${done.size ? '' : ' none'}`} href="#/me" aria-label={`Badges earned: ${done.size}`}><span className="stamp tiny"><Icon name="check" /></span>{done.size}</a>
       </TopBar>
+      <JumpBar items={jumps} />
       {/* Keeps its space while badges load, so the page does not jump. */}
-      {chapter ? (
-        <a className="nextcard" href={`#/learn/${chapter.id}`} style={badges ? undefined : { visibility: 'hidden' }}>
-          <Art id={chapter.id} section={chapter.section.id} wide />
-          <span className="nexttext"><span className="grow"><small>Next lesson</small><strong>{chapter.title}</strong></span><Icon name="next" /></span>
+      {next && chapter ? (
+        <a className="feature" href={`#/learn/${chapter.id}`} style={badges ? undefined : { visibility: 'hidden' }}>
+          <span className="cover"><Art id={chapter.id} section={chapter.section.id} />
+            <span className="over"><b className="pill">Next lesson</b><strong>{chapter.title}</strong><small>{chapter.section.title}</small></span></span>
+          <span className="caption">{next.endResult}</span>
         </a>
       ) : <div className="allclear"><strong>Every finished lesson is done.</strong><p>New ones appear here when they are ready.</p></div>}
 
-      <JumpBar items={jumps} />
-
-      {sections.map((s) => (
-        <section key={s.id} id={`section-${s.id}`} className="lsection">
-          <header>
-            <div className="grow"><h2>{s.title}</h2><p>{s.summary}</p></div>
-            <span className="count" aria-label={`${s.chapters.filter((c) => done.has(c.id)).length} of ${s.chapters.length} badges`}>{s.chapters.filter((c) => done.has(c.id)).length}/{s.chapters.length}</span>
-          </header>
-          <ul className="cards">
-            {s.chapters.map((c) => <LessonCard key={c.id} chapter={c} section={s.id} to="learn" earned={done.has(c.id) && !!lessonById(c.id)} />)}
-          </ul>
-        </section>
-      ))}
+      {sections.map((s, i) => {
+        const n = s.chapters.filter((c) => done.has(c.id)).length
+        return (
+          <section key={s.id} id={`section-${s.id}`} className="lsection">
+            <header>
+              <Eyebrow>{`0${i + 1} / ${n} of ${s.chapters.length} badges`}</Eyebrow>
+              <h2>{s.title}</h2><p>{s.summary}</p>
+            </header>
+            <ul className="cards">
+              {s.chapters.map((c) => <LessonCard key={c.id} chapter={c} section={s.id} to="learn" earned={done.has(c.id) && !!lessonById(c.id)} />)}
+            </ul>
+          </section>
+        )
+      })}
     </div>
   )
 }

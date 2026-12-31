@@ -60,13 +60,13 @@ function Viewfinder({ p, phase }: { p: number; phase: string }) {
   const bg = (NEAR + 5) / (d + 5)
   return (
     <svg viewBox="0 0 320 180" role="img" aria-label="Camera view: a person in a doorway grows as the camera moves in">
-      <rect width="320" height="180" fill="#26343a" />
+      <rect width="320" height="180" fill="#2a201a" />
       <g transform={`translate(160 84) scale(${bg})`}>
-        <rect x="-190" y="-120" width="380" height="186" fill="#3b4d54" />
-        <rect x="-190" y="66" width="380" height="120" fill="#2c3a3f" />
-        <rect x="-52" y="-62" width="104" height="128" fill="#e9c46a" />
-        <rect x="-140" y="-44" width="52" height="52" fill="#53686f" />
-        <rect x="88" y="-44" width="52" height="52" fill="#53686f" />
+        <rect x="-190" y="-120" width="380" height="186" fill="url(#p-wall)" />
+        <rect x="-190" y="66" width="380" height="120" fill="url(#p-ground)" />
+        <rect x="-52" y="-62" width="104" height="128" fill="url(#p-lamp)" />
+        <rect x="-140" y="-44" width="52" height="52" fill="#8a5c38" />
+        <rect x="88" y="-44" width="52" height="52" fill="#8a5c38" />
       </g>
       <g transform={`translate(160 84) scale(${s})`} fill="#101614">
         <circle cx="0" cy="-26" r="25" />
