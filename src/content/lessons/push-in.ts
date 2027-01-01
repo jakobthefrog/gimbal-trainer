@@ -4,9 +4,9 @@ export const pushIn: Lesson = {
   id: 'push-in',
   endResult: 'The camera glides straight toward the subject, which grows in the frame without bobbing or drifting.',
   when: [
-    { title: 'Build tension', pic: 'push-in/tension' },
-    { title: 'Open a scene', pic: 'push-in/open' },
-    { title: 'Give still things life', pic: 'push-in/still' },
+    { title: 'Build tension', pic: 's/face' },
+    { title: 'Open a scene', pic: 's/house' },
+    { title: 'Give still things life', pic: 'photo-angles' },
   ],
   uses: ['Opening', 'Emotion', 'Detail'],
   mode: {
@@ -25,7 +25,7 @@ export const pushIn: Lesson = {
   ],
   settings: [
     { label: 'Frame rate', value: '25 fps', note: 'Your usual', status: 'confirmed' },
-    { label: 'Shutter', value: '1/50', note: 'Under US lights, test 1/60 if you see flicker', status: 'starting' },
+    { label: 'Shutter', value: '1/50', note: 'Under 60 Hz lights, test 1/60 if you see flicker', status: 'starting' },
     { label: 'Focal length', value: '24-35mm', note: 'Set it before balancing. Do not zoom during the shot', status: 'starting' },
     { label: 'Focus', value: 'Servo AF', note: 'Subject detection on', status: 'starting' },
     { label: 'Exposure', value: 'Manual', note: 'Set for the end frame. Log: protect the highlights', status: 'starting' },
@@ -33,18 +33,18 @@ export const pushIn: Lesson = {
     { label: 'Daylight', value: 'ND filter', note: 'Rebalance after fitting it', status: 'starting' },
   ],
   steps: [
-    { title: 'Find the end first', pic: 'push-in/end-first', text: 'Stand where the shot will finish and frame it. Then back up 5 or 6 steps in a straight line.' },
-    { title: 'Get low and close', pic: 'push-in/low', text: 'Bend your knees, tuck in your elbows and hold the handle with both hands.' },
-    { title: 'Hold, then go', pic: 'push-in/hold', text: 'Record 2 seconds standing still, then start walking slowly.' },
-    { title: 'Roll your feet', pic: 'push-in/feet', text: 'Short steps, heel to toe. Keep your head at one height and the subject on the same spot in the frame.' },
-    { title: 'Land softly', pic: 'push-in/land', text: 'Slow down over the last two steps. Hold the end frame for 2 seconds.' },
+    { title: 'Find the end first', pic: 's/end-first', text: 'Stand where the shot will finish and frame it. Then back up 5 or 6 steps in a straight line.' },
+    { title: 'Get low and close', pic: 's/knees', text: 'Bend your knees, tuck in your elbows and hold the handle with both hands.' },
+    { title: 'Hold, then go', pic: 's/two', text: 'Record 2 seconds standing still, then start walking slowly.' },
+    { title: 'Roll your feet', pic: 's/feet', text: 'Short steps, heel to toe. Keep your head at one height and the subject on the same spot in the frame.' },
+    { title: 'Land softly', pic: 's/land', text: 'Slow down over the last two steps. Hold the end frame for 2 seconds.' },
   ],
   keySteps: ['Frame the end, then back up 5-6 steps', 'Knees bent, slow heel-to-toe steps', 'Hold 2 seconds at both ends'],
   mistakes: [
-    { sign: 'The picture bobs up and down', pic: 'push-in/bob', fix: 'Bend your knees and take shorter steps. The gimbal cannot remove bounce.' },
-    { sign: 'The subject drifts sideways', pic: 'push-in/drift', fix: 'Walk straight at a mark on the floor below the subject.' },
-    { sign: 'The stop looks sudden', pic: 'push-in/stop', fix: 'Start slowing two steps before the end.' },
-    { sign: 'Nothing seems to move', pic: 'push-in/nothing', fix: 'Start further back, or pass something close to the lens.' },
+    { sign: 'The picture bobs up and down', pic: 's/bounce', fix: 'Bend your knees and take shorter steps. The gimbal cannot remove bounce.' },
+    { sign: 'The subject drifts sideways', pic: 's/slide', fix: 'Walk straight at a mark on the floor below the subject.' },
+    { sign: 'The stop looks sudden', pic: 's/stop', fix: 'Start slowing two steps before the end.' },
+    { sign: 'Nothing seems to move', pic: 's/nothing', fix: 'Start further back, or pass something close to the lens.' },
   ],
   practice: {
     task: 'Put a cup on a table. Film five push-ins from about 4 metres to 1 metre, each lasting around 6 seconds.',
@@ -54,6 +54,6 @@ export const pushIn: Lesson = {
       'Each take starts and ends with a still hold',
     ],
   },
-  demo: 'push-in',
+  demo: 'shot',
   badge: 'Smooth Approach',
 }

@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { hasArt } from '../components/Art'
+import { hasAnimation } from '../components/ShotAnimation'
 import { lessons } from './lessons'
 import { MODES } from './modes'
 import { allChapters, chapterById } from './sections'
@@ -31,6 +32,9 @@ test('every chapter has a picture and a title that fits its card', () => {
 test('shots have the three field steps, and other lessons cite the manual', () => {
   for (const l of lessons) {
     if (chapterById(l.id)!.shot) expect(l.keySteps, l.id).toHaveLength(3)
+    // The field card shows the animation and these four settings.
+    if (chapterById(l.id)!.shot || l.demo === 'shot') expect(hasAnimation(l.id), l.id).toBe(true)
+    if (chapterById(l.id)!.shot) expect(l.settings.map((s) => s.label)).toEqual(expect.arrayContaining(['Frame rate', 'Shutter', 'Focal length', 'Focus']))
     if (chapterById(l.id)!.section.id === 'A') for (const s of l.settings) if (s.status === 'confirmed') expect(s.source, s.note).toBeTruthy()
     if ('AB'.includes(chapterById(l.id)!.section.id)) expect([l.mode.why, ...l.setup, ...l.steps, ...l.mistakes].some((x) => /^Manual p\. /.test(x.source ?? '')), l.id).toBe(true)
   }

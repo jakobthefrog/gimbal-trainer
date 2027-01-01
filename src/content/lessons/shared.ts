@@ -22,3 +22,13 @@ export const practiceSettings = (focal: string, focalNote: string): Setting[] =>
   { label: 'Focal length', value: focal, note: focalNote, status: 'starting' },
   { label: 'Focus', value: 'Servo AF', note: 'Subject detection on', status: 'starting' },
 ]
+
+/** Section C and later: a shot needs exposure and stabiliser too. `focus` replaces Servo AF when the focus should not move. */
+export const shotSettings = (focal: string, focalNote: string, exposure: string, focus?: { value: string; note: string }): Setting[] => [
+  ...practiceSettings(focal, focalNote).map((s) => (focus && s.label === 'Focus' ? { ...s, ...focus } : s)),
+  { label: 'Exposure', value: 'Manual', note: exposure, status: 'starting' },
+  { label: 'Stabiliser', value: 'Test on and off', note: 'It may fight the gimbal', status: 'unverified' },
+]
+export const pfMode = (text: string): Lesson['mode'] => ({ name: 'Pan Follow', short: 'PF', why: { text, status: 'confirmed', source: 'Manual p. 48' } })
+export const slowSmooth: Lesson['setup'][number] = { title: 'Slow and Smooth', text: 'Follow speed Slow, response Smooth, so small wrist turns do not show.', status: 'starting' }
+export const recentre: Lesson['setup'][number] = { title: 'Trigger twice', text: 'Recentres the camera. Do it before each take.', status: 'confirmed', source: 'Manual p. 33' }

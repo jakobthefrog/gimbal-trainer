@@ -19,12 +19,19 @@ import { mountPhone } from './mount-phone'
 import { mountR5 } from './mount-r5'
 import { parts } from './parts'
 import { pushIn } from './push-in'
+import { smoothWalk } from './smooth-walk'
+import { staticHold } from './static-hold'
+import { pullOut } from './pull-out'
+import { pan } from './pan'
+import { tiltReveal } from './tilt-reveal'
+import { sideTracking } from './side-tracking'
+import { follow } from './follow'
 import { saveProfile } from './save-profile'
 
 /** In teaching order. Add a finished lesson here and it opens in Learn, and in Shots if it is a shot. */
 export const lessons: Lesson[] = [
   parts, axes, locksAndLevers, folding, mountR5, balanceTilt, balanceRoll, balancePan, finalCheck, mountPhone, saveProfile,
   remote, modePf, modePtf, modePov, modeCustom, modeSport, modeInception, aiTracking, modeChoice,
-  pushIn,
+  smoothWalk, staticHold, pushIn, pullOut, pan, tiltReveal, sideTracking, follow,
 ]
 export const lessonById = (id: string) => lessons.find((l) => l.id === id)

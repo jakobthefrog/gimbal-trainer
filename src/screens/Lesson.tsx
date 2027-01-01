@@ -3,7 +3,7 @@ import { Art, isDetail } from '../components/Art'
 import { AxisDemo, BalanceDemo } from '../components/GimbalDemo'
 import { InceptionDemo, ModeDemo } from '../components/ModeDemo'
 import { JumpBar } from '../components/JumpBar'
-import { PushInAnimation } from '../components/PushInAnimation'
+import { ShotAnimation } from '../components/ShotAnimation'
 import { SettingsCard } from '../components/SettingsCard'
 import { ShotMedia } from '../components/ShotMedia'
 import { Eyebrow, Icon, Notice, StatusTag, TopBar } from '../components/ui'
@@ -18,9 +18,9 @@ const JUMPS = [
   { id: 'steps', label: 'Steps' }, { id: 'mistakes', label: 'Mistakes' }, { id: 'practice', label: 'Practice' },
 ]
 
-function LessonDemo({ demo }: { demo: Demo }) {
+function LessonDemo({ demo, id }: { demo: Demo; id: string }) {
   switch (demo) {
-    case 'push-in': return <PushInAnimation />
+    case 'shot': return <ShotAnimation id={id} />
     case 'axes': return <AxisDemo />
     case 'locks': return <AxisDemo withLock />
     case 'balance-tilt': return <BalanceDemo views={['lensup', 'side']} />
@@ -79,7 +79,7 @@ export function LessonScreen({ id }: { id: string }) {
       <Part id="settings" title={`${device} settings`}><SettingsCard settings={lesson.settings} /></Part>
 
       <Part id="steps" title="How to do it">
-        {lesson.demo && <LessonDemo demo={lesson.demo} />}
+        {lesson.demo && <LessonDemo demo={lesson.demo} id={id} />}
         <ol className="stepcards">
           {lesson.steps.map((s, i) => (
             <li key={s.title} className={isDetail(s.pic) ? 'big' : undefined}><div className={`pic art-${section}`}><Art id={s.pic} section={section} stand /></div><div><strong><b>{i + 1}</b>{s.title}</strong><p>{s.text}</p>{s.source && <small>{s.source}</small>}</div></li>

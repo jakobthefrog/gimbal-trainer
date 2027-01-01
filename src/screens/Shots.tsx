@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PushInAnimation } from '../components/PushInAnimation'
+import { ShotAnimation } from '../components/ShotAnimation'
 import { LessonCard } from '../components/LessonCard'
 import { Eyebrow, TopBar } from '../components/ui'
 import { lessonById } from '../content/lessons'
@@ -64,7 +64,7 @@ export function ShotCard({ id }: { id: string }) {
   return (
     <article className="card">
       <TopBar title={chapter.title} back="#/shots"><b className="modechip">{lesson.mode.short}</b></TopBar>
-      <PushInAnimation compact />
+      <ShotAnimation id={id} compact />
       <div className="quick">
         {['Frame rate', 'Shutter', 'Focal length', 'Focus'].map(setting).map((s) => s && (
           <div key={s.label}><small>{s.label}{s.status !== 'confirmed' && '*'}</small><strong>{s.value}</strong></div>
