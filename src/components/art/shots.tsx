@@ -8,21 +8,21 @@ import { City, Corners, Full, Glow, Hall, INK, Lake, Peaks, Person, Pines, Tower
  * Pictures for the First shots lessons, as "s/name". Drawn in the band y 75 to 240 of the 240 x 300 cover canvas.
  * Outdoors from the side, on a dark floor from above, and with white corners for what the camera films. Yellow is movement, red is the mistake.
  */
-const SAND = '#f6dcb4'
-const Go = (a: { from: Pt; to: Pt; via?: Pt; w?: number; s?: string }) => <Arr w={3.6} {...a} />
-const Bad = (a: { from: Pt; to: Pt; via?: Pt }) => <Arr w={3.6} s={RED} {...a} />
-const Dash = ({ d, s = W, w = 2 }: { d: string; s?: string; w?: number }) => <path d={d} fill="none" stroke={s} strokeWidth={w} strokeDasharray="6 6" strokeLinecap="round" />
-const Cross = ({ x, y }: { x: number; y: number }) => <><circle cx={x} cy={y} r="10" fill={W} /><path d={`M${x - 4} ${y - 4}l8 8m0 -8l-8 8`} stroke="#b3261e" strokeWidth="3" strokeLinecap="round" /></>
+export const SAND = '#f6dcb4'
+export const Go = (a: { from: Pt; to: Pt; via?: Pt; w?: number; s?: string }) => <Arr w={3.6} {...a} />
+export const Bad = (a: { from: Pt; to: Pt; via?: Pt }) => <Arr w={3.6} s={RED} {...a} />
+export const Dash = ({ d, s = W, w = 2 }: { d: string; s?: string; w?: number }) => <path d={d} fill="none" stroke={s} strokeWidth={w} strokeDasharray="6 6" strokeLinecap="round" />
+export const Cross = ({ x, y }: { x: number; y: number }) => <><circle cx={x} cy={y} r="10" fill={W} /><path d={`M${x - 4} ${y - 4}l8 8m0 -8l-8 8`} stroke="#b3261e" strokeWidth="3" strokeLinecap="round" /></>
 
 /** Open ground at golden hour. People stand on y 214. */
 export const Field = ({ sky = 'gold', x = 190 }: { sky?: string; x?: number }) => <><Full f={p(sky)} /><Glow x={x} y={140} r={84} /><path d="M0 184Q70 166 140 182T240 172V300H0z" fill="#8c5f32" opacity=".75" /><path d="M0 208H240V300H0z" fill={p('ground')} /></>
 /** Floor from above. */
 export const Floor = ({ children }: { children: ReactNode }) => <><Full f="#3a2c22" /><path d="M0 95H240M0 125H240M0 155H240M0 185H240M0 215H240" stroke="#000" strokeWidth="1.5" opacity=".25" /><Full f={p('spot')} />{children}</>
 /** The lens's view from above. */
-const Cone = ({ x, y, a = 0, l = 110, w = 30 }: { x: number; y: number; a?: number; l?: number; w?: number }) => <path transform={`translate(${x} ${y}) rotate(${a})`} d={`M0 0L${l} ${-w}V${w}z`} fill={W} opacity=".16" />
-const Street = ({ children }: { children?: ReactNode }) => <><Full f={p('dawn')} /><Glow x={120} y={150} r={80} /><path fill="#8d7f78" d="M0 75H52L88 138V196L0 240zM240 75H188L152 138V196L240 240z" /><path fill="#5f5553" d="M0 75H24L52 118V214L0 240zM240 75H216L188 118V214L240 240z" /><path fill="#b7a58e" d="M88 194H152L240 250H0z" />{children}</>
+export const Cone = ({ x, y, a = 0, l = 110, w = 30 }: { x: number; y: number; a?: number; l?: number; w?: number }) => <path transform={`translate(${x} ${y}) rotate(${a})`} d={`M0 0L${l} ${-w}V${w}z`} fill={W} opacity=".16" />
+export const Street = ({ children }: { children?: ReactNode }) => <><Full f={p('dawn')} /><Glow x={120} y={150} r={80} /><path fill="#8d7f78" d="M0 75H52L88 138V196L0 240zM240 75H188L152 138V196L240 240z" /><path fill="#5f5553" d="M0 75H24L52 118V214L0 240zM240 75H216L188 118V214L240 240z" /><path fill="#b7a58e" d="M88 194H152L240 250H0z" />{children}</>
 const House = () => <><Full f={p('dusk')} /><Glow x={70} y={150} r={70} /><Pines y={204} h={70} f="#2b3048" n={8} /><path d="M0 204H240V300H0z" fill={p('ground')} /><path fill="#1c1a22" d="M66 206V146L120 104L174 146V206z" /><path fill="#0f0e14" d="M56 150L120 98L184 150L178 156L120 110L62 156z" /><rect x="106" y="160" width="28" height="46" fill={p('lamp')} /><g fill="#ffd58a"><rect x="78" y="158" width="18" height="18" /><rect x="144" y="158" width="18" height="18" /></g><path d="M106 206H134L156 240H84z" fill="#ffdf9c" opacity=".25" /></>
-const Watch = ({ n }: { n: string }) => <><Field x={60} /><circle cx="92" cy="160" r="45" fill={INK} /><rect x="85" y="104" width="14" height="12" rx="2" fill={INK} /><circle cx="92" cy="160" r="37" fill="#f5f0ea" /><text x="92" y="175" textAnchor="middle" fontSize={n.length > 1 ? 38 : 44} fontWeight="800" fill={INK}>{n}</text><path d="M92 123A37 37 0 0 1 129 160" stroke={HI} strokeWidth="6" fill="none" /><Corners x={162} y={134} w={56} h={50} /><circle cx="174" cy="146" r="4" fill="#ff5b4d" /></>
+export const Watch = ({ n }: { n: string }) => <><Field x={60} /><circle cx="92" cy="160" r="45" fill={INK} /><rect x="85" y="104" width="14" height="12" rx="2" fill={INK} /><circle cx="92" cy="160" r="37" fill="#f5f0ea" /><text x="92" y="175" textAnchor="middle" fontSize={n.length > 1 ? 38 : 44} fontWeight="800" fill={INK}>{n}</text><path d="M92 123A37 37 0 0 1 129 160" stroke={HI} strokeWidth="6" fill="none" /><Corners x={162} y={134} w={56} h={50} /><circle cx="174" cy="146" r="4" fill="#ff5b4d" /></>
 const Shoe = ({ x, y, r }: { x: number; y: number; r: number }) => <g transform={`translate(${x} ${y}) rotate(${r})`}><path d="M-22 0V-44H2V-24Q34 -22 36 0z" fill={INK} /><path d="M-22 0H36" stroke="#e9e2d6" strokeWidth="5" strokeLinecap="round" /></g>
 const Close = ({ children }: { children?: ReactNode }) => <><Field x={200} /><g transform="translate(-8 -14)"><Figure x={92} y={330} k={2.25} rig />{children}</g></>
 

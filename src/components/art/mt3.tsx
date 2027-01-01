@@ -146,13 +146,18 @@ export const Base = ({ c = (_: Part, f: string) => f, out = 0 }: { c?: (p: Part,
   <g {...thin}><path d={`M${-26 - out} -27H20V-20H${-26 - out}z`} fill={G1} /><path d="M-6 -28H60V-16H54L50 -18H-2L-6 -20z" fill={c('base', G2)} /><circle cx="50" cy="-22" r="3" fill={c('base-knob', G3)} /><rect x={-34 - out} y="-27" width="9" height="7" rx="2" fill={c('fine-knob', G3)} /></g>
 )
 
+/** Camera and mounting base together, from behind. Turned for vertical shooting, the base stands beside the tilt arm (manual p. 13). */
+export const CameraOnBase = ({ x = -5, y = -62, turn = 0, k = 1 }: { x?: number; y?: number; turn?: number; k?: number }) => (
+  <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${k}) translate(5 62)`}><Base /><g {...thin}><rect x="-22" y="-30" width="34" height="4" fill={G2} /></g><BackCamera /></g>
+)
+
 /** From behind, as you stand with it. The roll motor is the centre. */
 export function Behind({ x, y, k = 1, rot = 0, slide = 0, on = [], open = [], o = 1, load = 'camera', legs, only, out = 0, bare }: Rig & {
   /** The remote is taken off, so its slot shows (manual p. 2). */
   bare?: boolean
   /** The roll arm, with the camera. */
   slide?: number
-  load?: 'camera' | 'phone' | 'phone-upright' | 'base' | 'none'
+  load?: 'camera' | 'camera-upright' | 'phone' | 'phone-upright' | 'base' | 'none'
   legs?: boolean
   only?: 'camera'
   out?: number
@@ -178,6 +183,7 @@ export function Behind({ x, y, k = 1, rot = 0, slide = 0, on = [], open = [], o 
           {!only && <g {...thin}><path d="M54 -86Q54 -90 58 -90H62Q66 -90 66 -86V-12H54z" fill={c('tilt-arm', G1)} /></g>}
           {load === 'base' && <Base c={c} out={out} />}
           {load === 'camera' && <><Base c={c} /><g {...thin}><rect x="-22" y="-30" width="34" height="4" fill={G2} /></g><BackCamera /></>}
+          {load === 'camera-upright' && <CameraOnBase x={10} y={-62} turn={-90} />}
           {load === 'phone' && <g transform="translate(-2 -52)"><Phone arm={58} /></g>}
           {load === 'phone-upright' && <g transform="translate(-2 -58)"><Phone upright arm={58} /></g>}
           {!only && (

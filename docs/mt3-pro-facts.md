@@ -52,6 +52,17 @@ Vibration after powering on: auto calibration under M. Strength (p. 27). Tilted 
 - Follow speed: Slow, Medium, Fast, Custom. Response: Smooth or Tight.
 - Scenarios: Auto Rotation, Panorama, Timelapse, A/B Point Shooting.
 
+## Vertical shooting (p. 13, 15, 21)
+Loosen the knob on the mounting base, press the safety lock and take the camera out with its base. Turn both 90 degrees,
+so the base stands beside the tilt arm. Slide it in until it clicks and tighten the knob. Rebalance every axis.
+The manual shows vertical balancing only as a video. The twist handle on the NATO ports belongs to the Kit (p. 38).
+
+## Canon R5, High Frame Rate (Canon's online R5 manual, Movie recording quality)
+Source: https://cam.start.canon/en/C003/manual/html/UG-03_Shooting-2_0040.html
+- 4K or Full HD at 100 fps (PAL) or 119.9 fps (NTSC), saved as 25 or 29.97 fps, so it plays at 1/4 speed. No sound.
+- 4K at 100 fps cannot be recorded to an SD card. At most 7 min 29 s per clip.
+- The screen may flicker under fluorescent or LED lighting.
+
 ## Limits (p. 66-67, 70)
 - Load up to 2.5 kg. Camera up to 118.5 mm high and 149 mm wide, camera plus lens up to 225 mm deep.
 - Phone width 58-98 mm. Pan endless, roll 45° each way.
@@ -59,6 +70,9 @@ Vibration after powering on: auto calibration under M. Strength (p. 27). Tilted 
 - Never run it without a camera mounted. Contains magnets. Not waterproof.
 
 ## Still unverified
+- Whether the gimbal may hang upside down under the hand for low shots. The manual does not show it.
+- How low the handle may tip before the motors struggle with the R5 and 24-105.
+- Whether vertical balancing uses the same order as horizontal.
 - How the remote is released, and its power button. The manual shows neither.
 - How the Inception spin starts and stops. Other Hohem models use the joystick or start by themselves.
 - Whether letting go of the trigger ends Sport. The manual says so only for All Lock.

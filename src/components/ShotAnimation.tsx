@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Figure, TopFigure } from './art/figure'
 import { HI, W } from './art/shapes'
-import { Glow, INK, Peaks, Person, Pine, Tower, p as paint } from './art/scenery'
+import { Blades, Leaves } from './art/skills'
+import { Glow, INK, Peaks, Person, Pine, Runner, Tower, p as paint } from './art/scenery'
 import { Field, Floor } from './art/shots'
 import { Icon } from './ui'
 
@@ -10,8 +11,8 @@ const HOLD = 0.16
 const STEPS = 6 * Math.PI // six short steps
 const SAND = '#f6dcb4'
 
-/** p is the distance along the move (0 to 1), t the loop time (0 to 1), stiff the wrong way to walk. */
-type At = { p: number; t: number; stiff: boolean }
+/** p is the distance along the move (0 to 1), t the loop time (0 to 1), alt the second choice of the shot's own switch. */
+type At = { p: number; t: number; alt: boolean }
 type Draw = (a: At) => ReactNode
 type Shot = {
   /** Shown over the picture during the move. */
@@ -21,6 +22,8 @@ type Shot = {
   film: Draw; side?: Draw; above?: Draw
   /** Never holds still: the move runs through the whole loop. */
   endless?: boolean
+  /** A switch to compare two ways: its name, then the two choices. */
+  compare?: [string, string, string]
 }
 
 /** Distance of the camera to the subject, near and far, in metres. Sizes follow real perspective. */
@@ -39,15 +42,15 @@ const Mountains = ({ s = 1, x = 0 }: { s?: number; x?: number }) => <><rect widt
 
 const SHOTS: Record<string, Shot> = {
   'smooth-walk': {
-    doing: 'Walk', films: 'the picture stays level with soft knees and bounces with stiff legs', endless: true,
-    film: ({ t, stiff }) => {
-      const a = t * 8 * Math.PI, up = stiff ? Math.abs(Math.cos(a)) * 15 - 8 : 0, s = 1 + t * 0.35
+    doing: 'Walk', films: 'the picture stays level with soft knees and bounces with stiff legs', endless: true, compare: ['Legs', 'Soft', 'Stiff'],
+    film: ({ t, alt }) => {
+      const a = t * 8 * Math.PI, up = alt ? Math.abs(Math.cos(a)) * 15 - 8 : 0, s = 1 + t * 0.35
       return <g transform={`translate(0 ${up})`}><g transform="translate(0 -20) scale(1 1.2)"><Mountains s={1 + t * 0.06} /></g><rect y="128" width="320" height="90" fill={paint('ground')} /><path d="M148 128H172L270 220H50z" fill="#d9b777" opacity=".7" /><Person x={160} y={140 + t * 12} h={64 * s} /></g>
     },
-    side: ({ t, stiff }) => {
-      const a = t * 8 * Math.PI, x = -20 + t * 350, up = stiff ? Math.abs(Math.cos(a)) * 8 : 0
+    side: ({ t, alt }) => {
+      const a = t * 8 * Math.PI, x = -20 + t * 350, up = alt ? Math.abs(Math.cos(a)) * 8 : 0
       const trail = Array.from({ length: 90 }, (_, i) => i * 4).filter((d) => d <= x + 24)
-      return <Ground><path d={`M${trail.map((d) => `${d} ${57 - (stiff ? 6 + Math.abs(Math.cos(((d - 4) / 350) * 8 * Math.PI)) * 8 : 0)}`).join('L')}`} stroke={stiff ? '#ff8a70' : HI} strokeWidth="3" fill="none" /><Figure x={x} y={136} rig stride={15} t={a} bend={stiff ? 0 : 1} up={up} /><Note>{stiff ? 'Stiff legs: the camera bounces' : 'Soft knees: one level line'}</Note></Ground>
+      return <Ground><path d={`M${trail.map((d) => `${d} ${57 - (alt ? 6 + Math.abs(Math.cos(((d - 4) / 350) * 8 * Math.PI)) * 8 : 0)}`).join('L')}`} stroke={alt ? '#ff8a70' : HI} strokeWidth="3" fill="none" /><Figure x={x} y={136} rig stride={15} t={a} bend={alt ? 0 : 1} up={up} /><Note>{alt ? 'Stiff legs: the camera bounces' : 'Soft knees: one level line'}</Note></Ground>
     },
   },
   'static-hold': {
@@ -122,6 +125,54 @@ const SHOTS: Record<string, Shot> = {
     ),
     side: ({ t }) => { const x = 30 + t * 170, a = t * 12 * Math.PI; return <Ground x={120}><Figure x={x} y={134} rig stride={13} t={a} /><Figure x={x + 90} y={134} bend={0.2} stride={15} t={a + 1} f={INK} /><path d={`M${x + 8} 141H${x + 92}`} stroke={HI} strokeWidth="3" strokeLinecap="round" /><Note>The gap never changes</Note></Ground> },
   },
+  lead: {
+    doing: 'Back up', films: 'a person walks toward the camera and stays the same size while the trees move away', endless: true,
+    film: ({ t }) => (
+      <>
+        <rect width="320" height="180" fill={paint('dawn')} /><Glow x={160} y={78} r={80} /><rect y="92" width="320" height="90" fill="#8a7a66" /><path d="M152 92H168L270 182H50z" fill="#cdbb9c" />
+        {Array.from({ length: 7 }, (_, i) => 1 + mod(i * 1.5 + t * 6, 10.5)).sort((a, b) => b - a).map((d) => <g key={d.toFixed(3)} transform={`translate(160 88) scale(${2.2 / d})`} opacity={Math.min(1, (11.5 - d) / 2)}><Pine x={-130} y={46} h={150} f="#33463a" /><Pine x={140} y={46} h={170} f="#33463a" /></g>)}
+        <g transform={`translate(0 ${Math.abs(Math.sin(t * 12 * Math.PI)) * -2})`}><Person x={160} y={176} h={124} rim={SAND} /><circle cx="160" cy="63" r="7" fill="#d9a07c" /><path d="M152.5 62Q152 53 160 53T167.5 62Q160 57 152.5 62" fill={INK} /></g>
+      </>
+    ),
+    side: ({ t }) => { const x = 210 - t * 170, a = t * 12 * Math.PI; return <Ground sky="dawn"><Figure x={x} y={134} rig back stride={12} t={-a} /><g transform={`translate(${(x + 88) * 2} 0) scale(-1 1)`}><Figure x={x + 88} y={134} bend={0.2} stride={14} t={a} /></g><path d={`M${x + 8} 141H${x + 82}`} stroke={HI} strokeWidth="3" strokeLinecap="round" /><Note>You go backward at their speed</Note></Ground> },
+  },
+  orbit: {
+    doing: 'Circle them', films: 'a person stays in the middle while the mountains turn behind them',
+    film: ({ p }) => <><Mountains x={(p - 1) * 420} />{[90, 420, 640].map((x) => <rect key={x} x={x + (p - 1) * 420} y="92" width="9" height="46" fill="#3c3530" />)}<Person x={160} y={168} h={120} /></>,
+    above: ({ p }) => { const a = 165 - p * 120, r = (a * Math.PI) / 180, x = 160 + Math.cos(r) * 92, y = 34 + Math.sin(r) * 92; return <Plan><circle cx="160" cy="34" r="92" fill="none" stroke={HI} strokeWidth="2.5" strokeDasharray="7 6" /><circle cx="160" cy="34" r="11" fill={SAND} /><TopFigure x={x} y={y} k={0.95} rig aim={(Math.atan2(34 - y, 160 - x) * 180) / Math.PI} body={(Math.atan2(34 - y, 160 - x) * 180) / Math.PI} /><Note>Same distance all the way</Note></Plan> },
+  },
+  'foreground-reveal': {
+    doing: 'Slide out', films: 'dark leaves slide away and uncover a person by a lake',
+    film: ({ p }) => <><Mountains x={-p * 24} /><rect y="130" width="320" height="60" fill={paint('water')} /><Person x={222 - p * 40} y={166} h={92} /><g transform="translate(0 -60) scale(1.1)"><Leaves x={205 - p * 250} /></g></>,
+    above: ({ p }) => { const x = 86 + p * 110; return <Plan><Level x1={60} x2={240} y={122} /><Cone x={x} y={104} a={-90} l={92} w={30} /><circle cx="86" cy="70" r="24" fill="#2f4a35" /><circle cx="86" cy="70" r="8" fill="#5f3a20" /><TopFigure x={x} y={122} rig aim={-90} body={-90} /><TopFigure x={200} y={28} body={90} f={SAND} /><Note x={130}>Step straight sideways</Note></Plan> },
+  },
+  'low-angle': {
+    doing: 'Creep forward', films: 'grass rushes past the lens below a tall person',
+    film: ({ p }) => <><rect width="320" height="180" fill={paint('gold')} /><Glow x={160} y={110} r={120} /><rect y="146" width="320" height="40" fill={paint('grass')} /><Person x={160} y={154 + p * 14} h={92 + p * 52} />{[0, 1, 2].map((i) => { const d = mod(i / 3 + p * 1.6, 1); return <g key={i} transform={`translate(160 ${150 + d * 52}) scale(${1.4 + d * 1.6}) translate(-120 -240)`} opacity={Math.min(1, d * 4, (1 - d) * 6)}><Blades y={244} /></g> })}</>,
+    side: ({ p }) => <Ground><Level x1={70} x2={262} y={96} /><Figure x={42 + p * 130} y={136} rig bend={2.6} handle={62} drop={14} stride={p > 0 && p < 1 ? 11 : 0} t={p * STEPS} /><Person x={286} y={136} h={92} /><Note>Hips low, handle tipped forward</Note></Ground>,
+  },
+  'rise-descend': {
+    doing: 'Rise', films: 'the camera rises from behind a wall and a wide view opens',
+    film: ({ p }) => <><g transform={`translate(0 ${-16 + p * 14})`}><Mountains /></g><rect y={118 + p * 12} width="320" height="120" fill={paint('grass')} /><path d={`M150 ${118 + p * 12}H166L230 260H60z`} fill="#d9b777" opacity={0.8 * p} /><Person x={196} y={140 + p * 6} h={44} /><g transform={`translate(0 ${34 + p * 150})`}><rect width="320" height="260" fill="#6d4a33" /><path d="M0 0H320M0 24H320M0 48H320M0 72H320M0 96H320M0 120H320M40 0V24M120 0V24M200 0V24M280 0V24M80 24V48M160 24V48M240 24V48M40 48V72M120 48V72M200 48V72M280 48V72M80 72V96M160 72V96M240 72V96" stroke="#4a3022" strokeWidth="3" /></g></>,
+    side: ({ p }) => { const legs = Math.min(1, p * 1.6), arms = Math.max(0, (p - 0.45) / 0.55); return <Ground><path d="M150 136V112" stroke={HI} strokeWidth="2.5" strokeDasharray="7 6" /><path d="M150 112V34" stroke={HI} strokeWidth="2.5" strokeDasharray="7 6" strokeLinecap="round" /><rect x="196" y="78" width="16" height="58" fill="#6d4a33" /><Figure x={92} y={138} rig apart={10} bend={2.9 - legs * 2.8} drop={-16 * arms} /><Note>{p < 0.5 ? 'Legs first' : 'Then arms'}</Note></Ground> },
+  },
+  'parallax-slide': {
+    doing: 'Slide', films: 'a near post rushes past, a person moves slowly and the mountains hardly move',
+    film: ({ p }) => <><Mountains x={-p * 10} /><rect y="128" width="320" height="60" fill={paint('moss')} />{[40, 130, 250, 340].map((x) => <Pine key={x} x={x - p * 40} y={134} h={46} f="#3d5547" />)}<Person x={206 - p * 86} y={160} h={82} />{[290, 620].map((x) => <rect key={x} x={x - p * 380} width="34" height="180" fill="#101a15" />)}</>,
+    above: ({ p }) => { const x = 80 + p * 130; return <Plan><Level x1={60} x2={240} y={126} /><Cone x={x} y={108} a={-90} l={96} w={32} /><rect x="138" y="84" width="10" height="10" fill="#a9703c" /><circle cx="150" cy="48" r="10" fill={SAND} /><TopFigure x={x} y={126} rig aim={-90} body={-90} /><Note>The camera never turns</Note></Plan> },
+  },
+  vertical: {
+    doing: 'Walk in', films: 'a tall frame with a person in front of a tower',
+    film: ({ p }) => <><rect width="320" height="180" fill={paint('day')} /><g transform={`translate(160 120) scale(${0.62 + p * 0.12}) translate(-160 -120)`}><Tower x={126} y={-40} w={68} h={190} lit={0.3} s={3} /><Tower x={72} y={40} w={50} h={110} lit={0.3} s={5} /><Tower x={198} y={26} w={50} h={124} lit={0.3} s={7} /></g><rect y="134" width="320" height="50" fill="#8f8474" /><Person x={160} y={150 + p * 16} h={62 + p * 48} /><path fillRule="evenodd" fill="#0b0c0e" opacity=".78" d="M0 0H320V180H0zM109 0V180H211V0z" /><path d="M109 0V180M211 0V180" stroke={W} strokeWidth="2" /></>,
+    side: ({ p }) => <Ground sky="dawn"><Level x1={72} x2={256} /><Figure x={46 + p * 130} y={136} rig stride={p > 0 && p < 1 ? 12 : 0} t={p * STEPS} /><Person x={286} y={136} h={92} /><Note>Same steps, tall picture</Note></Ground>,
+  },
+  'slow-motion': {
+    doing: 'Same jump', films: 'a runner leaps over water, at a quarter of the speed or at normal speed', endless: true, compare: ['Speed', '1/4', 'Normal'],
+    film: ({ t, alt }) => {
+      const j = alt ? mod(t * 4, 1) : t, h = Math.sin(j * Math.PI)
+      return <><rect width="320" height="180" fill={paint('gold')} /><Glow x={160} y={112} r={120} /><path d="M0 132H70V180H0zM250 132H320V180H250z" fill="#2a1c12" /><rect x="70" y="142" width="180" height="40" fill={paint('water')} /><g transform={`rotate(${-12 + j * 22} ${20 + j * 280} ${100 - h * 40})`}><Runner x={20 + j * 280} y={138 - h * 40} h={76} /></g>{[0, 1, 2, 3, 4, 5].map((i) => { const q = Math.max(0, j - 0.12) * 1.15; return <circle key={i} cx={66 + i * 7 + q * (30 + i * 16)} cy={142 - Math.sin(Math.min(1, q) * Math.PI) * (26 + ((i * 17) % 22))} r={2.5} fill={W} opacity={q > 0 && q < 1 ? 0.85 : 0} /> })}</>
+    },
+  },
 }
 export const hasAnimation = (id: string) => id in SHOTS
 
@@ -137,7 +188,7 @@ export function ShotAnimation({ id, compact = false }: { id: string; compact?: b
   const [t, setT] = useState(calm ? 0.5 : 0)
   const [playing, setPlaying] = useState(!calm)
   const [above, setAbove] = useState(!shot?.side)
-  const [stiff, setStiff] = useState(false)
+  const [alt, setAlt] = useState(false)
   const last = useRef(0)
 
   useEffect(() => {
@@ -152,7 +203,7 @@ export function ShotAnimation({ id, compact = false }: { id: string; compact?: b
   }, [playing])
 
   if (!shot) return null
-  const at = { p: shot.endless ? t : travel(t), t, stiff }
+  const at = { p: shot.endless ? t : travel(t), t, alt }
   const phase = shot.endless || (t >= HOLD && t <= 1 - HOLD) ? shot.doing : t < HOLD ? 'Hold still' : 'Hold the end frame'
   const person = above ? shot.above : shot.side
   const pair = (label: string, on: boolean, set: (v: boolean) => void, no: string, yes: string) => (
@@ -171,7 +222,7 @@ export function ShotAnimation({ id, compact = false }: { id: string; compact?: b
         <button className="iconbtn" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause' : 'Play'}><Icon name={playing ? 'pause' : 'play'} /></button>
         <input type="range" min="0" max="1" step="0.005" value={t} aria-label="Position in the move" onChange={(e) => { setPlaying(false); setT(Number(e.target.value)) }} />
         {!compact && shot.side && shot.above && pair('View', above, setAbove, 'Side', 'Above')}
-        {!compact && id === 'smooth-walk' && pair('Legs', stiff, setStiff, 'Soft', 'Stiff')}
+        {!compact && shot.compare && pair(shot.compare[0], alt, setAlt, shot.compare[1], shot.compare[2])}
       </figcaption>
     </figure>
   )

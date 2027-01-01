@@ -63,7 +63,7 @@ export function ShotCard({ id }: { id: string }) {
   const setting = (l: string) => lesson.settings.find((s) => s.label === l)
   return (
     <article className="card">
-      <TopBar title={chapter.title} back="#/shots"><b className="modechip">{lesson.mode.short}</b></TopBar>
+      <TopBar title={chapter.short ?? chapter.title} back="#/shots"><b className="modechip">{lesson.mode.short}</b></TopBar>
       <ShotAnimation id={id} compact />
       <div className="quick">
         {['Frame rate', 'Shutter', 'Focal length', 'Focus'].map(setting).map((s) => s && (

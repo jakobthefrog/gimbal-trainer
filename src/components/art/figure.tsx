@@ -7,11 +7,12 @@ type Side = {
   /** Distance between the feet when standing. */ apart?: number
   /** 0 is straight legs, 1 is soft knees. */ bend?: number; /** Extra height, for bouncing. */ up?: number
   /** Carries the gimbal. */ rig?: boolean; /** Handle and camera, degrees clockwise. */ handle?: number; cam?: number
+  /** How far the hands drop below the chest. Below zero they rise. */ drop?: number
   /** Light edge on the camera side. */ rim?: string
 }
 
 /** Someone from the side, facing right, about 95 units tall. The knees are solved so they always bend forward. */
-export function Figure({ x, y, k = 1, o = 1, f = INK, t = 0, stride = 0, back, apart = 0, bend = 1, up = 0, rig, handle = 0, cam = 0, rim }: Side) {
+export function Figure({ x, y, k = 1, o = 1, f = INK, t = 0, stride = 0, back, apart = 0, bend = 1, up = 0, rig, handle = 0, cam = 0, drop = 0, rim }: Side) {
   const hip = -(47.5 - bend * 6) - up
   const leg = (a: number, side: number) => {
     const fx = Math.sin(a) * stride + side * apart, fy = -2 - (stride ? Math.max(0, Math.cos(a) * (back ? -1 : 1)) * 5 : 0)
@@ -26,11 +27,11 @@ export function Figure({ x, y, k = 1, o = 1, f = INK, t = 0, stride = 0, back, a
       <path d={`M0 ${hip}L2 ${sh + 2}`} strokeWidth="13" /><circle cx="5" cy={sh - 14} r="7.5" fill={f} stroke="none" />
       {rig ? (
         <>
-          <g transform={`translate(25 ${hip - 16}) rotate(${handle})`}>
+          <g transform={`translate(25 ${hip - 16 + drop}) rotate(${handle})`}>
             <path d="M0 9V-10" stroke="#c9d3db" strokeWidth="4.5" /><path d="M0 -10Q-9 -12 -8 -20" stroke="#8794a0" strokeWidth="3" />
             <g transform={`translate(0 -19) rotate(${cam - handle})`} stroke={EDGE} strokeWidth="1"><rect x="-8" y="-6.500" width="15" height="13" rx="2" fill={C1} /><rect x="-4" y="-9.500" width="7" height="4" rx="1" fill={C1} /><rect x="7" y="-4.500" width="10" height="9" rx="1" fill={C3} />{rim && <path d="M17 -4V4" stroke={rim} strokeWidth="2" />}</g>
           </g>
-          <path d={`M3 ${sh + 3}L9 ${sh + 18}L24 ${hip - 12}`} strokeWidth="5.500" />
+          <path d={`M3 ${sh + 3}L9 ${sh + 18 + drop / 2}L24 ${hip - 12 + drop}`} strokeWidth="5.500" />
         </>
       ) : <path d={`M2 ${sh + 3}L${4 + swing} ${sh + 16}L${9 + swing * 1.6} ${sh + 27}M2 ${sh + 3}L${2 - swing} ${sh + 16}L${6 - swing * 1.6} ${sh + 27}`} strokeWidth="5" />}
     </g>
